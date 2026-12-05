@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#d8232a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>אוגדן ALS ינואר 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE: clinical, calm, fast — a field manual, not a website
+   IDEA: the printed MDA ALS binder, turned page by page in the hand
+   PICTURE: the book's own pages, edge to edge
+   COLOUR and TYPE: MDA red #d8232a on near-white / ink #16181c; Heebo
+   LAYOUT: thin red bar, the page fills the rest; drawers for contents and search */
+:root{color-scheme:light dark;--red:#d8232a;--bg:light-dark(#eceef1,#121417);--bar:light-dark(#fff,#1b1e22);--ink:light-dark(#16181c,#eef0f2);--mut:light-dark(#5c6370,#a2a9b4);--line:light-dark(#dde0e5,#2c3036);--hl:light-dark(#fff3b0,#5a4b00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;gap:4px;padding:0 8px;background:var(--bar);border-bottom:3px solid var(--red);z-index:20}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex:none}
+.ib:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}.ib:focus-visible,.tg:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;white-space:nowrap;margin-inline-end:auto;overflow:hidden}
+.brand small{font-weight:500;color:var(--mut);font-size:12px}
+.star{width:26px;height:26px;flex:none}
+.pn{display:flex;align-items:center;gap:2px;font-size:14px;color:var(--mut)}
+.pn input{width:52px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;font-size:16px;font-weight:700;color:var(--ink)}
+@media(max-width:600px){.brand small,.hide-s{display:none}.brand{font-size:15px}}
+</style>
+<header class="top">
+  <button class="ib" id="bToc" aria-label="תוכן עניינים"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <div class="brand"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 72H12Z M50 94 12 28h76Z" fill="none" stroke="#d8232a" stroke-width="9" stroke-linejoin="round"/></svg><span>אוגדן ALS <small id="ver"></small></span></div>
+  <button class="ib" id="bSearch" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button class="ib hide-s" id="bPrev" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <label class="pn"><input id="pgIn" inputmode="numeric" aria-label="מספר עמוד"><span>/ 325</span></label>
+  <button class="ib hide-s" id="bNext" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button class="ib" id="bMode" aria-label="מצב תצוגה"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></button>
+  <button class="ib" id="bDl" aria-label="הורדת PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+</header>
+
+<style>
+.view{position:fixed;inset:59px 0 0 0}
+.flip{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.flip::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:8px;content-visibility:auto;contain-intrinsic-size:100vw 70vh}
+.pg{position:relative;aspect-ratio:1600/1132;width:min(100%,calc((100dvh - 75px)*1.4134));background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:3px;overflow:hidden}
+.pg img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.hs{position:absolute;display:block;border-radius:4px}
+.hs:hover{background:rgba(216,35,42,.12)}
+.hs.m{cursor:pointer}
+.flash{animation:fl 1.6s ease-out 1}
+@keyframes fl{0%,40%{background:rgba(255,214,0,.55)}100%{background:transparent}}
+.scroll .flip{display:block;overflow-y:auto;overflow-x:hidden;scroll-snap-type:none}
+.scroll .slide{height:auto;padding:6px 8px;contain-intrinsic-size:100vw 300px}
+.scroll .pg{width:min(100%,1100px)}
+.nav{position:fixed;top:50%;width:44px;height:64px;border:0;border-radius:10px;background:color-mix(in srgb,var(--bar) 80%,transparent);box-shadow:0 1px 6px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer;z-index:5}
+.nav svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.4}
+.nav.p{right:6px}.nav.n{left:6px}
+.scroll .nav,.coarse .nav{display:none}
+</style>
+<main class="view" id="view">
+  <div class="flip" id="flip" aria-live="polite"></div>
+  <button class="nav p" id="nP" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="nav n" id="nN" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+</main>
+
+<style>
+.zoom{position:fixed;inset:0;background:#0d0e10;z-index:40;display:none;overflow:auto;touch-action:pan-x pan-y}
+.zoom.on{display:block}
+.zoom .pg{width:calc(100vw*var(--z,2.2));max-width:none;margin:0;border-radius:0;box-shadow:none}
+.zbar{position:fixed;top:10px;left:10px;display:flex;gap:6px;z-index:41}
+.zbar[hidden]{display:none}.zbar button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#16181c;font-size:24px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+</style>
+<div class="zoom" id="zoom" role="dialog" aria-label="הגדלה"></div>
+<div class="zbar" id="zbar" hidden><button id="zIn" aria-label="הגדל">+</button><button id="zOut" aria-label="הקטן">−</button><button id="zX" aria-label="סגור הגדלה">✕</button></div>
+
+<style>
+.dr{position:fixed;top:59px;bottom:0;right:0;width:min(420px,100%);background:var(--bar);z-index:30;transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:-4px 0 20px rgba(0,0,0,.18)}
+.dr.on{transform:none}
+.dr h2{font-size:20px;margin:0;font-weight:800}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.db{overflow-y:auto;padding:6px 0 24px;flex:1}
+.ch{border-bottom:1px solid var(--line)}
+.ch>button{width:100%;display:flex;align-items:center;gap:10px;padding:12px 16px;border:0;background:none;text-align:start;cursor:pointer;font-weight:700;min-height:52px}
+.ch>button b{color:var(--c);font-weight:800;white-space:nowrap;font-size:14px}
+.ch>button span{flex:1}
+.ch>button i{font-style:normal;color:var(--mut);font-weight:500;font-size:14px}
+.ch ul{list-style:none;margin:0;padding:0 0 8px;display:none}
+.ch.open ul{display:block}
+.ch li a{display:flex;gap:8px;padding:9px 16px 9px 16px;padding-inline-start:40px;color:inherit;text-decoration:none;font-size:15px;line-height:1.35;min-height:44px;align-items:center}
+.ch li a:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.ch li a span{flex:1}.ch li a i{font-style:normal;color:var(--mut);font-size:13px}
+.ch li a.ext span{color:var(--red);font-weight:700}
+.sbox{padding:12px 16px;border-bottom:1px solid var(--line)}
+.sbox input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font-size:17px;background:var(--bg)}
+.sinfo{color:var(--mut);font-size:13px;margin-top:6px;min-height:20px}
+.res a{display:block;padding:10px 16px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.res a:hover{background:color-mix(in srgb,var(--red) 7%,transparent)}
+.res b{font-size:14px;color:var(--red)}.res em{font-style:normal;color:var(--mut);font-size:13px;margin-inline-start:6px}
+.res p{margin:3px 0 0;font-size:14.5px;line-height:1.45}
+.res mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.scrim{position:fixed;inset:59px 0 0 0;background:rgba(0,0,0,.3);z-index:25;display:none}.scrim.on{display:block}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="dr" id="dToc" aria-label="תוכן עניינים">
+  <div class="dh"><h2>תוכן עניינים</h2><button class="ib" data-close aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="db" id="tocList"></div>
+</aside>
+<aside class="dr" id="dSearch" aria-label="חיפוש">
+  <div class="dh"><h2>חיפוש באוגדן</h2><button class="ib" data-close aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sbox"><input id="q" type="search" placeholder="תרופה, פרוטוקול, מינון…" autocomplete="off"><div class="sinfo" id="sinfo">טוען את אינדקס החיפוש…</div></div>
+  <div class="db res" id="res"></div>
+</aside>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.card{background:var(--bar);border-radius:16px;max-width:460px;width:100%;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.card h3{margin:0 0 8px;font-size:21px;font-weight:800}
+.warn{border-inline-start:4px solid var(--red);background:color-mix(in srgb,var(--red) 8%,transparent);padding:10px 12px;border-radius:8px;margin:12px 0;font-weight:500}
+.row{display:flex;gap:10px;justify-content:flex-start;margin-top:16px;flex-wrap:wrap}
+.tg{min-height:46px;padding:0 20px;border-radius:23px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.tg.sec{background:none;color:var(--ink);border:1px solid var(--line)}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:14px;display:none}.prog i{display:block;height:100%;width:0;background:var(--red)}
+.pmsg{font-size:14px;color:var(--mut);margin-top:6px;min-height:20px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#16181c;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+</style>
+<div class="modal" id="mDl" role="dialog" aria-modal="true" aria-labelledby="dlT">
+  <div class="card">
+    <h3 id="dlT">הורדת האוגדן כקובץ PDF</h3>
+    <div>הקובץ ייבנה עכשיו מתוך הגרסה המקוונת: <b id="dlV"></b>, כולל כל הקישורים והסרטונים.</div>
+    <div class="warn">הגרסה המעודכנת ביותר היא תמיד הגרסה המקוונת. קובץ שהורדת לא מתעדכן — בדקו באופן קבוע שאתם עובדים לפי הגרסה העדכנית.</div>
+    <div class="prog" id="prog"><i></i></div><div class="pmsg" id="pmsg"></div>
+    <div class="row"><button class="tg" id="dlGo">בנה והורד PDF</button><button class="tg sec" id="dlX">ביטול</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 6px">
+    <div style="font-weight:700">שימוש ללא רשת</div><div class="pmsg">שומר את כל העמודים במכשיר (כ־25MB), כך שהאוגדן ייפתח גם בלי קליטה. עדכונים יגיעו אוטומטית כשיש רשת.</div>
+    <div class="row"><button class="tg sec" id="offBtn">שמור במכשיר</button><button class="tg sec" id="instBtn" hidden>התקן כאפליקציה</button></div>
+  </div>
+</div>
+<style>
+.mv{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:55;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.mv.on{display:flex}
+.mvh{width:min(960px,100%);display:flex;align-items:center;gap:8px;color:#fff;margin-bottom:8px}
+.mvh b{flex:1;font-size:17px}
+.mvh a,.mvh button{color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:20px;padding:8px 14px;text-decoration:none;font-size:14px;cursor:pointer;min-height:40px}
+.mvb{width:min(960px,100%);background:#000;border-radius:12px;overflow:hidden}
+.mvb iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.mvb.calc{background:#fff;height:min(80dvh,900px)}.mvb.calc iframe{height:100%;aspect-ratio:auto}
+.mvb audio{width:100%;display:block;background:#fff;padding:18px}
+</style>
+<div class="mv" id="mv" role="dialog" aria-modal="true"><div class="mvh"><b id="mvT"></b><a id="mvO" target="_blank" rel="noopener">פתח בחלון חדש ↗</a><button id="mvX" aria-label="סגור">✕ סגור</button></div><div class="mvb" id="mvB"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const VERSION={id:'ינואר 2027',label:'ינואר 2027 · טיוטה',date:'05.12.2026'};
+const N=325,AR=1600/1132;
+const TOC=[{"ch": "פרק 1", "t": "כללי", "p": 7, "c": "#F2B705", "items": [["מבוא והנחיות כלליות", 8], ["גישה כללית למטופל", 25]]}, {"ch": "פרק 2", "t": "פרוטוקולי החייאה / ROSC", "p": 26, "c": "#29B6E8", "items": [["דום לב ונשימה במבוגר", 27], ["דום לב במבוגר VF/VT", 30], ["דום לב במבוגר ASYSTOLE/PEA", 32], ["טיפול בחולה לאחר החייאה (ROSC) – מבוגרים", 33], ["דום לב בתינוקות ובילדים", 35], ["דום לב בתינוקות ובילדים VF/VT", 37], ["דום לב בתינוקות וילדים ASYSTOLE/PEA", 38], ["טיפול בחולה לאחר החייאה (ROSC) – תינוקות וילדים", 39], ["הטיפול המיידי ביילוד", 41], ["פינוי מטופל לבית חולים תוך כדי המשך פעולות החייאה", 43], ["הימנעות מביצוע פעולות החייאה או הפסקתן", 48]]}, {"ch": "פרק 3", "t": "מצבי חירום במבוגרים", "p": 50, "c": "#4CAF50", "items": [["ניהול מתקדם של נתיב האוויר", 51], ["השתנקות כתוצאה משאיפת גוף זר", 56], ["סיוע נשימתי לטיפול באי־ספיקה נשימתית", 58], ["בצקת ריאות", 60], ["התקף אסתמה במבוגר", 62], ["החמרה במחלת ריאות חסימתית כרונית (COPD)", 64], ["תגובה אלרגית (אנפילקסיס) מבוגר", 66], ["טכיקרדיה במבוגר", 68], ["טכיאריתמיה בקומפלקס רחב – מבוגר", 70], ["טכיאריתמיה בקומפלקס צר – מבוגר", 71], ["ברדיקרדיה במבוגר", 73], ["תסמונת כלילית חריפה (ACS)", 75], ["ירידה בפרפוזיה (שלא על רקע טראומה)", 78], ["גישה למטופל עם חשד לאירוע מוחי", 80], ["פרכוס או לאחר פרכוס במבוגר", 84], ["שינויים במצב ההכרה", 86], ["דליריום", 88], ["בחילות או הקאות", 91]]}, {"ch": "פרק 4", "t": "מצבי חירום בילדים", "p": 93, "c": "#E5427E", "items": [["מחשבון פדיאטרי ↗", "https://pedcalc.lovable.app"], ["ניהול מתקדם של נתיב האוויר בתינוקות ובילדים", 94], ["סטרידור בילדים", 98], ["התקף אסתמה בילדים", 100], ["טכיקרדיה בתינוקות ובילדים", 102], ["טכיאריתמיה בקומפלקס רחב – תינוקות וילדים", 104], ["טכיאריתמיה בקומפלקס צר – תינוקות וילדים", 105], ["ברדיקרדיה בילדים", 107], ["פרכוס או לאחר פרכוס בתינוקות ובילדים", 109], ["שינויים במצב ההכרה בתינוקות ובילדים", 111], ["תגובה אלרגית (אנפילקסיס) ילדים", 113]]}, {"ch": "פרק 5", "t": "טראומה וסביבה", "p": 115, "c": "#F2B705", "items": [["הטיפול בנפגע טראומה", 116], ["קיבוע עמוד שדרה", 122], ["חשד לתסמונת מעיכה", 125], ["קווים מנחים לקביעת יעד הפינוי של נפגע טראומה", 127], ["הגישה לנפגע בדום לב ונשימה עקב טראומה (TCPA)", 130], ["הטיפול בנפגע כוויות", 133], ["הטיפול בכאב", 137], ["הטיפול בנפגע מעקיצה או הכשה של בעל חיים ארסי", 140], ["הטיפול בנפגע משאיפת עשן", 142], ["הטיפול בנפגע טביעה בים המלח", 145], ["הטיפול בנפגע עם חשד להרעלת זרחנים אורגניים", 147], ["הטיפול בנפגעי חום", 149], ["גישה למטופל עם חשד להיפותרמיה", 152]]}, {"ch": "פרק 6", "t": "מיילדות וגניקולוגיה", "p": 154, "c": "#29B6E8", "items": [["קבלת לידה", 155], ["דימום סב־לידתי (PERI PARTUM HEMORRHAGE)", 157], ["סיבוכים בלידה", 158], ["רעלת היריון (פרה־אקלמפסיה/אקלמפסיה)", 161]]}, {"ch": "פרק 7", "t": "אירועים רבי־נפגעים", "p": 164, "c": "#4CAF50", "items": [["הערכת נפגע בודד באירוע רב־נפגעים (S.T.A.R.T)", 165], ["סכימת טריאז' כללית באירוע רב־נפגעים SALT (אר\"ן)", 166], ["דגשים עיקריים באר\"ן", 167], ["סימון ורישום באמצעות תג מיון ופינוי נפגעים באר\"ן", 169], ["אירוע טוקסיקולוגי המוני", 171], ["עקרונות תורת הטיפול באירוע ביולוגי חריג (אבח\"ר)", 173]]}, {"ch": "פרק 8", "t": "הנחיות והוראות שעה", "p": 179, "c": "#E5427E", "items": [["הגישה למטופל המסרב לקבלת טיפול רפואי או לפינוי לבית חולים", 180], ["מענה רפואי למטופל אובדני או למטופל עם חשד להפרעה נפשית מגבילה", 188], ["עזרה ראשונה נפשית למניעת טראומטיזציה משנית", 191], ["חשיפת אנשי צוות למחלות זיהומיות – מניעה וטיפול", 195], ["סמכויות הפראמדיק הכונן", 201], ["הזרקת תרופות בבית המטופל או בתחנת מד\"א", 203], ["פינוי מטופל לבית חולים מרוחק", 204], ["פינוי מטופל ליעד שאינו בית חולים", 207], ["קווים מנחים להפעלת פינוי בהיטס", 209], ["העברת מטופל בין צוותים רפואיים לצורך המשך טיפול ופינוי", 218], ["העברת מטופל בין מוסדות רפואיים באמצעות נט״ן או אמבולנס", 223], ["מדדי איכות ברפואת חירום טרום־אשפוזית", 230], ["הפעלת ניידת טיפול נמרץ בטלמדיסין", 235], ["כללים להכנה ומתן תרופות בנט\"ן", 245]]}, {"ch": "פרק 9", "t": "מיומנויות וציוד רפואי", "p": 248, "c": "#F2B705", "items": [["אינטובציה", 249], ["נתיב אוויר סופראגלוטי", 252], ["קריקוטומיה", 255], ["חיבור מטופל ל־CPAP", 258], ["ניקור חזה באמצעות מחט – NEEDLE THORACOTOMY", 260], ["עיסוי לב חיצוני באמצעות מעסה לב אוטומטי LUCAS", 261], ["התקנת עירוי תוך־גרמי (BIG/NIO)", 263], ["קיצוב חיצוני", 266], ["עירוי פלזמה קפואה מיובשת (FDP)", 268], ["שימוש בבורר זרימה מכני", 270], ["עירוי הידרוקסיקובלמין", 271], ["שימוש באפיפן", 273], ["חבישה המוסטטית – AXIOSTAT ו־PACKING", 274], ["מקבע אגן", 275], ["חסם עורקים מתקדם", 276]]}, {"ch": "פרק 10", "t": "תרופות", "p": 279, "c": "#4CAF50", "items": [["אדנוזין", 280], ["אדרנלין – אפינפרין", 281], ["אופטלגין", 283], ["אטומידאט", 284], ["אטרופין", 286], ["איזוקט", 288], ["אירובנט", 289], ["אמיודרון", 290], ["אספירין", 291], ["אקמול", 292], ["דופמין", 293], ["דורמיקום", 294], ["דקסטרוז (גלוקוז) 50%", 296], ["דרופרידול", 297], ["הידרוקסיקובלמין", 298], ["הפרין", 299], ["הקסקפרון", 300], ["ונטולין", 301], ["זופרן", 302], ["טרמדול", 303], ["לבטלול", 304], ["מגנזיום סולפט", 305], ["מטופרולול", 306], ["ניטרולינגואל ספריי", 307], ["נרקן", 308], ["סוגמדקס", 309], ["סודיום ביקרבונט", 310], ["סודיום תיוסולפט", 311], ["סולומדרול", 312], ["פוסיד", 313], ["פנטניל", 314], ["קטמין", 315], ["קלציום גלוקונט", 317], ["רוקורוניום", 318]]}, {"ch": "", "t": "שונות", "p": 319, "c": "#E5427E", "items": [["מענה רפואי למטופל אובדני – קווים מנחים לפינוי", 320], ["שימושים לתחבושת ישראלית", 321], ["סקשן חשמלי Devilbiss", 322], ["משאבת עירוי מדגם Sapphire", 323]]}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const flip=$('#flip'),view=$('#view'),pgIn=$('#pgIn');
+$('#ver').textContent=VERSION.label;$('#dlV').textContent=VERSION.label+' (עודכן '+VERSION.date+')';
+if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('coarse');
+let LINKS={},MEDIA=[],cur=1;
+const src=p=>'pages/p'+String(p).padStart(3,'0')+'.webp';
+function pageHTML(p){return `<div class="pg" data-p="${p}"><img alt="עמוד ${p}" loading="${p<4?'eager':'lazy'}" decoding="async" src="${src(p)}"><div class="hl"></div></div>`}
+flip.innerHTML=Array.from({length:N},(_,i)=>`<section class="slide" id="s${i+1}">${pageHTML(i+1)}</section>`).join('');
+function hsHTML(p){
+  const L=(LINKS[p]||[]).map(([x,y,w,h,t])=>{const st=`left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%`;
+    return typeof t==='number'?`<a class="hs" style="${st}" href="#p${t}" data-go="${t}" aria-label="מעבר לעמוד ${t}"></a>`:(/^https:\/\//.test(t)?`<a class="hs" style="${st}" href="${esc(t)}" target="_blank" rel="noopener" aria-label="קישור חיצוני"></a>`:'')});
+  const M=MEDIA.filter(m=>m[0]===p).map(([,x,y,w,h,k,u,l])=>`<a class="hs m" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%" href="${esc(u)}" data-kind="${k}" data-label="${esc(l)}" target="_blank" rel="noopener" aria-label="${esc(l)}"></a>`);
+  return L.concat(M).join('');
+}
+function decorate(){document.querySelectorAll('.pg').forEach(el=>{const p=+el.dataset.p;el.querySelector('.hl').innerHTML=hsHTML(p)})}
+Promise.all([fetch('links.json').then(r=>r.json()),fetch('media.json').then(r=>r.json())]).then(([l,m])=>{LINKS=l;MEDIA=m;decorate()}).catch(()=>{});
+// navigation
+function setCur(p){cur=p;pgIn.value=p;store.set('als-page',p);if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p)}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.55)setCur(+e.target.id.slice(1))},{root:flip,threshold:[.55]});
+document.querySelectorAll('.slide').forEach(s=>io.observe(s));
+function go(p,smooth){p=Math.max(1,Math.min(N,p|0));const el=$('#s'+p);if(!el)return;el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start',inline:'center'});setCur(p)}
+function flash(p){const pg=$('#s'+p+' .pg');if(!pg)return;pg.classList.remove('flash');void pg.offsetWidth;pg.classList.add('flash')}
+flip.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();go(+a.dataset.go);}});
+$('#bPrev').onclick=$('#nP').onclick=()=>go(cur-1,true);$('#bNext').onclick=$('#nN').onclick=()=>go(cur+1,true);
+pgIn.addEventListener('change',()=>go(+pgIn.value));pgIn.addEventListener('focus',()=>pgIn.select());
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')go(cur+1,true);if(e.key==='ArrowRight')go(cur-1,true);if(e.key==='Escape')closeAll()});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#p(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
+// view mode
+function setMode(m){document.body.classList.toggle('scroll',m==='scroll');store.set('als-mode',m);const p=cur;requestAnimationFrame(()=>go(p))}
+$('#bMode').onclick=()=>{const m=document.body.classList.contains('scroll')?'flip':'scroll';setMode(m);toast(m==='scroll'?'גלילה רציפה':'עמוד אחר עמוד')};
+// zoom
+const zoom=$('#zoom'),zbar=$('#zbar');let z=2.2;
+function openZoom(p,fx=.5,fy=.5){zoom.innerHTML=pageHTML(p);zoom.querySelector('img').loading='eager';zoom.querySelector('.hl').innerHTML=hsHTML(p);zoom.style.setProperty('--z',z);zoom.classList.add('on');zbar.hidden=false;requestAnimationFrame(()=>{const pg=zoom.firstChild;zoom.scrollLeft=-(pg.offsetWidth*(1-fx)-innerWidth/2);zoom.scrollTop=pg.offsetHeight*fy-innerHeight/2;})}
+function closeZoom(){zoom.classList.remove('on');zbar.hidden=true;zoom.innerHTML=''}
+function setZ(v){const cx=zoom.scrollLeft,cy=zoom.scrollTop,old=z;z=Math.max(1.2,Math.min(4,v));zoom.style.setProperty('--z',z);zoom.scrollLeft=cx*z/old;zoom.scrollTop=(cy+innerHeight/2)*z/old-innerHeight/2}
+$('#zIn').onclick=()=>setZ(z+.6);$('#zOut').onclick=()=>setZ(z-.6);$('#zX').onclick=closeZoom;
+zoom.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();closeZoom();go(+a.dataset.go)}});
+let lastTap=0;
+flip.addEventListener('pointerup',e=>{if(e.target.closest('a'))return;const pg=e.target.closest('.pg');if(!pg)return;const t=Date.now();if(t-lastTap<320){const r=pg.getBoundingClientRect();openZoom(+pg.dataset.p,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);lastTap=0}else lastTap=t});
+flip.addEventListener('dblclick',e=>e.preventDefault());
+let pinch=null;flip.addEventListener('touchstart',e=>{if(e.touches.length===2){const pg=e.target.closest('.pg');if(pg){e.preventDefault();openZoom(+pg.dataset.p)}}},{passive:false});
+zoom.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch={d:Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),z}}},{passive:true});
+zoom.addEventListener('touchmove',e=>{if(pinch&&e.touches.length===2){e.preventDefault();const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);setZ(pinch.z*d/pinch.d)}},{passive:false});
+zoom.addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null});
+// drawers
+const scrim=$('#scrim');
+function openDr(id){closeAll();$(id).classList.add('on');scrim.classList.add('on')}
+function closeAll(){if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');if(zoom.classList.contains('on'))closeZoom()}
+scrim.onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
+$('#bToc').onclick=()=>openDr('#dToc');
+$('#bSearch').onclick=()=>{openDr('#dSearch');loadIdx();setTimeout(()=>$('#q').focus(),120)};
+// TOC
+$('#tocList').innerHTML=`<div class="ch open" style="--c:var(--red)"><button aria-expanded="true"><span>שער, פתח דבר ומבנה העמוד</span></button><ul><li><a href="#p1" data-go="1"><span>שער</span><i>1</i></a></li><li><a href="#p2" data-go="2"><span>פתח דבר</span><i>2</i></a></li><li><a href="#p4" data-go="4"><span>הסבר כללי על מבנה העמוד</span><i>4</i></a></li><li><a href="#p5" data-go="5"><span>תוכן עניינים כללי</span><i>5</i></a></li></ul></div>`+
+TOC.map(c=>`<div class="ch" style="--c:${c.c}"><button aria-expanded="false"><b>${esc(c.ch)}</b><span>${esc(c.t)}</span><i>${c.p}</i></button><ul><li><a href="#p${c.p}" data-go="${c.p}"><span>תוכן הפרק</span><i>${c.p}</i></a></li>${c.items.map(([n,t])=>typeof t==='number'?`<li><a href="#p${t}" data-go="${t}"><span>${esc(n)}</span><i>${t}</i></a></li>`:`<li><a class="ext" href="${esc(t)}" target="_blank" rel="noopener"><span>${esc(n)}</span></a></li>`).join('')}</ul></div>`).join('');
+$('#tocList').addEventListener('click',e=>{const b=e.target.closest('.ch>button');if(b){const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));return}
+  const a=e.target.closest('a[data-go]');if(a){e.preventDefault();closeAll();go(+a.dataset.go);flash(+a.dataset.go)}});
+// search
+let IDX=null,loading=null;
+const NM={'ס':'ט','ע':'ט','ש':'ט','ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ','ו':'','י':''};
+const nf=s=>s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[־–—-]/g,' ').replace(/["'״׳]/g,'');
+const nOcr=s=>nf(s).replace(/[סעשךםןףץוי]/g,c=>NM[c]).replace(/\s+/g,' ');
+function loadIdx(){if(loading)return loading;loading=fetch('search.json').then(r=>r.json()).then(d=>{IDX=d.map(([p,t,o])=>({p,t,tn:nf(t),on:nOcr(o)}));$('#sinfo').textContent='חיפוש מלא בכל 325 העמודים';if($('#q').value)run()}).catch(()=>{$('#sinfo').textContent='לא ניתן לטעון את אינדקס החיפוש'});return loading}
+function snippet(t,terms){const tn=nf(t);let i=-1;for(const w of terms){i=tn.indexOf(w);if(i>=0)break}
+  const s=Math.max(0,i-60),e=Math.min(t.length,(i<0?0:i)+120);let sn=(s>0?'…':'')+t.slice(s,e).replace(/\s+/g,' ')+(e<t.length?'…':'');
+  let h=esc(sn);for(const w of terms){if(w.length<2)continue;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(re,m=>'<mark>'+m+'</mark>')}return h}
+function chapterOf(p){let r='';for(const c of TOC)if(p>=c.p)r=(c.ch?c.ch+' · ':'')+c.t;for(const c of TOC)for(const[n,t]of c.items)if(typeof t==='number'&&t<=p)r=n;return r}
+let tmr;function run(){clearTimeout(tmr);tmr=setTimeout(()=>{const q=$('#q').value.trim();const box=$('#res');if(!IDX||q.length<2){box.innerHTML='';return}
+  const terms=nf(q).split(/\s+/).filter(Boolean),oterms=terms.map(nOcr);
+  const hits=[];for(const r of IDX){let sc=0,ok=true;for(let k=0;k<terms.length;k++){const a=r.tn.split(terms[k]).length-1;const b=a?0:(r.on.includes(oterms[k])?1:0);if(!a&&!b){ok=false;break}sc+=a*2+b}
+    if(ok){if(r.tn.includes(nf(q)))sc+=6;hits.push([sc,r])}}
+  hits.sort((a,b)=>b[0]-a[0]||a[1].p-b[1].p);
+  $('#sinfo').textContent=hits.length?`נמצאו ${hits.length} עמודים`:'לא נמצאו תוצאות';
+  box.innerHTML=hits.slice(0,80).map(([,r])=>`<a href="#p${r.p}" data-go="${r.p}"><b>עמ' ${r.p}</b><em>${esc(chapterOf(r.p))}</em><p>${snippet(r.t,terms)}</p></a>`).join('')},140)}
+$('#q').addEventListener('input',run);
+$('#res').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();if(innerWidth<900)closeAll();go(+a.dataset.go);flash(+a.dataset.go)}});
+// media viewer (videos, audio, calculator open inside the book)
+function ytEmbed(u){const v=u.match(/[?&]v=([\w-]+)/),l=u.match(/[?&]list=([\w-]+)/);return v?`https://www.youtube-nocookie.com/embed/${v[1]}?autoplay=1&rel=0`:l?`https://www.youtube-nocookie.com/embed/videoseries?list=${l[1]}&rel=0`:null}
+function openMedia(kind,url,label){const B=$('#mvB');B.className='mvb';$('#mvT').textContent=label||'';$('#mvO').href=url;
+  if(kind==='video'){const e=ytEmbed(url);if(!e)return false;B.innerHTML=`<iframe src="${esc(e)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(label)}"></iframe>`}
+  else if(kind==='audio'){B.innerHTML=`<audio controls autoplay src="${esc(url)}"></audio>`}
+  else if(kind==='calc'){B.classList.add('calc');B.innerHTML=`<iframe src="${esc(url)}" title="מחשבון פדיאטרי"></iframe>`}
+  else return false;$('#mv').classList.add('on');return true}
+function closeMedia(){$('#mv').classList.remove('on');$('#mvB').innerHTML=''}
+$('#mvX').onclick=closeMedia;$('#mv').addEventListener('click',e=>{if(e.target.id==='mv')closeMedia()});
+document.addEventListener('click',e=>{const a=e.target.closest('a.hs.m,a.ext');if(!a)return;const k=a.dataset.kind||(a.classList.contains('ext')?'calc':'');{const t=a.dataset.label||a.textContent.trim();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');if(openMedia(k,a.href,t))e.preventDefault()}},true);
+// offline / install
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.cached){toast(e.data.done?'האוגדן נשמר לשימוש ללא רשת ✓':'שומר לשימוש ללא רשת… '+e.data.cached+'/325')}})}
+function cacheAll(){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage('cache-all'))}
+let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+// toast
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m.length>30?4200:1600)}
+// download (PDF built in the browser from the live pages)
+let DL=null;
+$('#bDl').onclick=()=>{$('#mDl').classList.add('on');$('#pmsg').textContent='';$('#prog').style.display='none'};
+$('#offBtn').onclick=()=>{cacheAll();toast('מתחיל לשמור…')};
+$('#instBtn').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall=null}};
+addEventListener('beforeinstallprompt',()=>{$('#instBtn').hidden=false});
+$('#dlX').onclick=()=>$('#mDl').classList.remove('on');
+$('#mDl').addEventListener('click',e=>{if(e.target.id==='mDl')$('#mDl').classList.remove('on')});
+function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+$('#dlGo').onclick=async()=>{
+  const btn=$('#dlGo'),msg=$('#pmsg'),bar=$('#prog');btn.disabled=true;bar.style.display='block';
+  try{
+    if(!window.jspdf){msg.textContent='טוען רכיב PDF…';await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}
+    const {jsPDF}=window.jspdf;const W=630.96,H=446.88;const doc=new jsPDF({orientation:'landscape',unit:'pt',format:[W,H],compress:true});
+    const cv=document.createElement('canvas');cv.width=1600;cv.height=1132;const cx=cv.getContext('2d');
+    for(let p=1;p<=N;p++){
+      const img=new Image();img.src=src(p);await img.decode();cx.drawImage(img,0,0,1600,1132);
+      if(p>1)doc.addPage([W,H],'landscape');doc.addImage(cv.toDataURL('image/jpeg',.8),'JPEG',0,0,W,H,undefined,'FAST');
+      for(const[x,y,w,h,t]of(LINKS[p]||[])){if(typeof t==='number')doc.link(x*W,y*H,w*W,h*H,{pageNumber:t});else if(/^https:/.test(t))doc.link(x*W,y*H,w*W,h*H,{url:t})}
+      for(const m of MEDIA.filter(m=>m[0]===p))doc.link(m[1]*W,m[2]*H,m[3]*W,m[4]*H,{url:m[6]});
+      if(p%5===0){bar.firstChild.style.width=(p/N*100)+'%';msg.textContent=`בונה עמוד ${p} מתוך ${N}…`;await new Promise(r=>setTimeout(r))}
+    }
+    doc.setProperties({title:'אוגדן מקצועי לעבודת צוות ALS – '+VERSION.label,author:'מגן דוד אדום – אגף רפואה'});
+    const blob=doc.output('blob');msg.textContent='הקובץ מוכן ('+Math.round(blob.size/1048576)+' MB)';
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`אוגדן ALS ${VERSION.id} - טיוטה - עודכן ${VERSION.date.replaceAll('.','-')}.pdf`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+    msg.textContent='ההורדה החלה. זכרו: הגרסה המקוונת היא המעודכנת ביותר.';
+  }catch(e){msg.textContent='ההורדה נכשלה. נסו שוב.'}
+  finally{btn.disabled=false}
+};
+// start
+const m0=location.hash.match(/^#p(\d+)$/);const start=m0?+m0[1]:(+store.get('als-page')||1);
+if(store.get('als-mode')==='scroll')document.body.classList.add('scroll');
+requestAnimationFrame(()=>go(start));
+if(!store.get('als-hint')&&document.body.classList.contains('coarse')){setTimeout(()=>toast('הקישו פעמיים על העמוד להגדלה · סובבו את הטלפון לתצוגה רחבה'),900);store.set('als-hint','1')}
+}
+</script>
+</body>
+</html>
