@@ -38,11 +38,12 @@ button,input{font:inherit;color:inherit}
 .star{width:26px;height:26px;flex:none}
 .pn{white-space:nowrap;display:flex;align-items:center;gap:2px;font-size:14px;color:var(--mut)}
 .pn input{width:52px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;font-size:16px;font-weight:700;color:var(--ink)}
-@media(max-width:600px){.brand small,.hide-s{display:none}.brand{font-size:15px}}
+@media(max-width:600px){.brand small,.hide-s,.brand span{display:none}.brand{margin-inline-end:auto}.ib{width:40px}.top{gap:0;padding:0 4px}.pn input{width:46px}.pn span{font-size:12px}}
 </style>
 <header class="top">
   <button class="ib" id="bToc" aria-label="תוכן עניינים"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <div class="brand"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 72H12Z M50 94 12 28h76Z" fill="none" stroke="#d8232a" stroke-width="9" stroke-linejoin="round"/></svg><span>אוגדן ALS <small id="ver"></small></span></div>
+  <button class="ib" id="bNew" aria-label="מה חדש"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></button>
   <button class="ib" id="bZoom" aria-label="הגדלה"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
   <button class="ib" id="bSearch" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button class="ib hide-s" id="bPrev" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -173,6 +174,18 @@ button,input{font:inherit;color:inherit}
 .mvb audio{width:100%;display:block;background:#fff;padding:18px}
 </style>
 <div class="mv" id="mv" role="dialog" aria-modal="true"><div class="mvh"><b id="mvT"></b><a id="mvO" target="_blank" rel="noopener">פתח בחלון חדש ↗</a><button id="mvX" aria-label="סגור">✕ סגור</button></div><div class="mvb" id="mvB"></div></div>
+<div class="modal" id="mNew" role="dialog" aria-modal="true" aria-labelledby="nwT"><div class="card">
+  <h3 id="nwT">מה חדש בגרסת ינואר 2027?</h3><div class="pmsg" style="margin-top:0">לעומת גרסת אפריל 2024</div>
+  <div class="nw">
+   <a href="#p137" data-go="137"><b>הטיפול בכאב</b><span>פרוטוקול מעודכן: הערכת עוצמת הכאב, טיפול לפי כאב קל, בינוני וחזק, ועדכון התרופות והמינונים.</span><i>עמ' <bdi>137–139</bdi></i></a>
+   <a href="#p283" data-go="283"><b>דפי תרופות</b><span>עודכנו דפי התרופות אופטלגין (283), אקמול (292) וטרמדול (303).</span><i>עמ' 283 · 292 · 303</i></a>
+   <a href="#p134" data-go="134"><b>כוויות</b><span>המרכז הרפואי איכילוב נוסף לרשימת המרכזים המוסמכים לטפל בנפגעי כוויות קשים, במבוגרים ובילדים.</span><i>עמ' 127 · 134 · 135</i></a>
+   <a href="#p319" data-go="319"><b>פרק 11 חדש: POCUS</b><span>אולטרסאונד בנקודת הטיפול – לב, ריאות, בדיקת F.A.S.T ובדיקת בטן.</span><i>עמ' <bdi>319–337</bdi></i></a>
+  </div>
+  <div class="pmsg">עמודים שעודכנו מסומנים בתווית "עודכן ינואר 2027".</div>
+  <div class="row"><button class="tg" id="nwX">הבנתי</button><button class="tg sec" id="nwPage">לעמוד "מה חדש" בספר</button></div>
+</div></div>
+<style>.nw{display:grid;gap:8px;margin-top:12px}.nw a{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;border-inline-start:4px solid var(--red)}.nw a:hover{background:color-mix(in srgb,var(--red) 6%,transparent)}.nw b{font-size:17px}.nw span{font-size:14.5px;color:var(--mut);line-height:1.4}.nw i{font-style:normal;font-size:13px;color:var(--red);font-weight:700}</style>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -187,20 +200,20 @@ const flip=$('#flip'),view=$('#view'),pgIn=$('#pgIn');
 $('#ver').textContent=VERSION.label;$('#dlV').textContent=VERSION.label+' (עודכן '+VERSION.date+')';
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('coarse');
 let LINKS={},MEDIA=[],cur=1;
-const src=p=>'pages/p'+String(p).padStart(3,'0')+'.webp';
+const src=p=>p==='new'?'pages/new.webp':'pages/p'+String(p).padStart(3,'0')+'.webp';
 function pageHTML(p){return `<div class="pg" data-p="${p}"><img alt="עמוד ${p}" loading="${p<4?'eager':'lazy'}" decoding="async" src="${src(p)}"><div class="hl"></div></div>`}
-flip.innerHTML=Array.from({length:N},(_,i)=>`<section class="slide" id="s${i+1}">${pageHTML(i+1)}</section>`).join('');
+flip.innerHTML=Array.from({length:N},(_,i)=>`<section class="slide" id="s${i+1}">${pageHTML(i+1)}</section>`+(i===0?`<section class="slide" id="snew">${pageHTML('new')}</section>`:'')).join('');
 function hsHTML(p){
   const L=(LINKS[p]||[]).map(([x,y,w,h,t])=>{const st=`left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%`;
     return typeof t==='number'?`<a class="hs" style="${st}" href="#p${t}" data-go="${t}" aria-label="מעבר לעמוד ${t}"></a>`:(/^https:\/\//.test(t)?`<a class="hs" style="${st}" href="${esc(t)}" target="_blank" rel="noopener" aria-label="קישור חיצוני"></a>`:'')});
   const M=MEDIA.filter(m=>m[0]===p).map(([,x,y,w,h,k,u,l])=>`<a class="hs m" style="left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%" href="${esc(u)}" data-kind="${k}" data-label="${esc(l)}" target="_blank" rel="noopener" aria-label="${esc(l)}"></a>`);
   return L.concat(M).join('');
 }
-function decorate(){document.querySelectorAll('.pg').forEach(el=>{const p=+el.dataset.p;el.querySelector('.hl').innerHTML=hsHTML(p)})}
+function decorate(){document.querySelectorAll('.pg').forEach(el=>{const p=el.dataset.p==='new'?'new':+el.dataset.p;el.querySelector('.hl').innerHTML=hsHTML(p)})}
 Promise.all([fetch('links.json').then(r=>r.json()),fetch('media.json').then(r=>r.json())]).then(([l,m])=>{LINKS=l;MEDIA=m;decorate()}).catch(()=>{});
 // navigation
 function setCur(p){cur=p;pgIn.value=p;store.set('als-page',p);if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p)}
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.55)setCur(+e.target.id.slice(1))},{root:flip,threshold:[.55]});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.55){if(e.target.id==='snew'){cur=1;pgIn.value='';pgIn.placeholder='חדש';if(location.hash!=='#new')history.replaceState(null,'','#new')}else setCur(+e.target.id.slice(1))}},{root:flip,threshold:[.55]});
 document.querySelectorAll('.slide').forEach(s=>io.observe(s));
 function go(p,smooth){p=Math.max(1,Math.min(N,p|0));const el=$('#s'+p);if(!el)return;el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start',inline:'center'});setCur(p)}
 function flash(p){const pg=$('#s'+p+' .pg');if(!pg)return;pg.classList.remove('flash');void pg.offsetWidth;pg.classList.add('flash')}
@@ -208,7 +221,7 @@ flip.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e
 $('#bPrev').onclick=$('#nP').onclick=()=>go(cur-1,true);$('#bNext').onclick=$('#nN').onclick=()=>go(cur+1,true);
 pgIn.addEventListener('change',()=>go(+pgIn.value));pgIn.addEventListener('focus',()=>pgIn.select());
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(zoom.classList.contains('on')){if(e.key==='ArrowLeft')zPage(1);if(e.key==='ArrowRight')zPage(-1);if(e.key==='Escape')closeZoom();if(e.key==='+'||e.key==='=')zoomAt(S*1.4,innerWidth/2,innerHeight/2,true);if(e.key==='-')zoomAt(S/1.4,innerWidth/2,innerHeight/2,true);return}if(e.key==='ArrowLeft')go(cur+1,true);if(e.key==='ArrowRight')go(cur-1,true);if(e.key==='Escape')closeAll()});
-addEventListener('hashchange',()=>{const m=location.hash.match(/^#p(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
+addEventListener('hashchange',()=>{if(location.hash==='#new'){$('#snew').scrollIntoView({inline:'center',block:'start'});return}const m=location.hash.match(/^#p(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
 // view mode
 function setMode(m){document.body.classList.toggle('scroll',m==='scroll');store.set('als-mode',m);const p=cur;requestAnimationFrame(()=>go(p))}
 $('#bMode').onclick=()=>{const m=document.body.classList.contains('scroll')?'flip':'scroll';setMode(m);toast(m==='scroll'?'גלילה רציפה':'עמוד אחר עמוד')};
@@ -255,19 +268,19 @@ zoom.addEventListener('dblclick',e=>{e.preventDefault();if(S>1.3){S=1;TX=0;TY=0;
 zoom.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&((md&&md.m)||(S>1.02&&g&&g.moved))){e.preventDefault();e.stopPropagation();return}
   const ag=e.target.closest('a[data-go]');if(ag){e.preventDefault();loadZ(+ag.dataset.go);S=1;TX=0;TY=0;clampT();apply(false);setCur(zp);go(zp)}},true);
 // entering the viewer from the book: pinch (continues seamlessly), double-tap, or ctrl+wheel
-flip.addEventListener('touchstart',e=>{if(e.touches.length===2){const pg=e.target.closest('.pg');if(!pg)return;e.preventDefault();openZoom(+pg.dataset.p);startPinch(e.touches)}},{passive:false});
+flip.addEventListener('touchstart',e=>{if(e.touches.length===2){const pg=e.target.closest('.pg');if(!pg||pg.dataset.p==='new')return;e.preventDefault();openZoom(+pg.dataset.p);startPinch(e.touches)}},{passive:false});
 flip.addEventListener('touchmove',e=>{if(zoom.classList.contains('on')&&g&&g.k==='pinch'&&e.touches.length===2){e.preventDefault();const t=e.touches,m=mid(t),ns=Math.max(.7,Math.min(MAXS,g.s0*dist(t)/g.d0)),b=base();const ox=b.x+g.tx0,oy=b.y+g.ty0;TX=m.x-(g.m0.x-ox)*ns/g.s0-b.x;TY=m.y-(g.m0.y-oy)*ns/g.s0-b.y;S=ns;if(S>=1)clampT();apply(false)}},{passive:false});
 flip.addEventListener('touchend',e=>{if(zoom.classList.contains('on')&&g&&g.k==='pinch'&&e.touches.length<2){if(S<.85){g=null;closeZoom();return}if(S<1.05){S=1;TX=0;TY=0}clampT();apply(true);g=null}});
 let lastTap=0,lastTapXY=null;
-flip.addEventListener('touchend',e=>{if(e.touches.length||zoom.classList.contains('on'))return;const c=e.changedTouches[0];if(e.target.closest('a'))return;const pg=e.target.closest('.pg');if(!pg)return;const now=Date.now();
+flip.addEventListener('touchend',e=>{if(e.touches.length||zoom.classList.contains('on'))return;const c=e.changedTouches[0];if(e.target.closest('a'))return;const pg=e.target.closest('.pg');if(!pg||pg.dataset.p==='new')return;const now=Date.now();
   if(now-lastTap<300&&lastTapXY&&Math.hypot(c.clientX-lastTapXY.x,c.clientY-lastTapXY.y)<40){e.preventDefault();const r=pg.getBoundingClientRect();openZoom(+pg.dataset.p);requestAnimationFrame(()=>{const b=base();zoomAt(2.6,b.x+(c.clientX-r.left)/r.width*FW,b.y+(c.clientY-r.top)/r.height*FH,true)});lastTap=0}else{lastTap=now;lastTapXY={x:c.clientX,y:c.clientY}}});
-flip.addEventListener('dblclick',e=>{const pg=e.target.closest('.pg');if(!pg||e.target.closest('a'))return;e.preventDefault();const r=pg.getBoundingClientRect();openZoom(+pg.dataset.p);requestAnimationFrame(()=>{const b=base();zoomAt(2.6,b.x+(e.clientX-r.left)/r.width*FW,b.y+(e.clientY-r.top)/r.height*FH,true)})});
+flip.addEventListener('dblclick',e=>{const pg=e.target.closest('.pg');if(!pg||e.target.closest('a')||pg.dataset.p==='new')return;e.preventDefault();const r=pg.getBoundingClientRect();openZoom(+pg.dataset.p);requestAnimationFrame(()=>{const b=base();zoomAt(2.6,b.x+(e.clientX-r.left)/r.width*FW,b.y+(e.clientY-r.top)/r.height*FH,true)})});
 flip.addEventListener('wheel',e=>{if(!e.ctrlKey)return;const pg=e.target.closest('.pg');if(!pg)return;e.preventDefault();openZoom(+pg.dataset.p)},{passive:false});
 $('#bZoom').onclick=()=>openZoom(cur,innerWidth/2,innerHeight/2,2);
 // drawers
 const scrim=$('#scrim');
 function openDr(id){closeAll();$(id).classList.add('on');scrim.classList.add('on')}
-function closeAll(){if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
+function closeAll(){$('#mNew')&&$('#mNew').classList.remove('on');if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
 scrim.onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('#bToc').onclick=()=>openDr('#dToc');
 $('#bSearch').onclick=()=>{openDr('#dSearch');loadIdx();setTimeout(()=>$('#q').focus(),120)};
@@ -309,6 +322,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.hs.m,a.ext');i
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.cached){toast(e.data.done?'האוגדן נשמר לשימוש ללא רשת ✓':'שומר לשימוש ללא רשת… '+e.data.cached+'/344')}})}
 function cacheAll(){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage('cache-all'))}
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+// what's new
+function openNew(){$('#mNew').classList.add('on');store.set('als-seen',VERSION.id)}
+$('#bNew').onclick=openNew;$('#nwX').onclick=()=>$('#mNew').classList.remove('on');
+$('#nwPage').onclick=()=>{$('#mNew').classList.remove('on');$('#snew').scrollIntoView({inline:'center',block:'start'})};
+$('#mNew').addEventListener('click',e=>{if(e.target.id==='mNew'){$('#mNew').classList.remove('on');return}const a=e.target.closest('a[data-go]');if(a){e.preventDefault();$('#mNew').classList.remove('on');go(+a.dataset.go);flash(+a.dataset.go)}});
 // toast
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m.length>30?4200:1600)}
 // download (PDF built in the browser from the live pages)
@@ -327,12 +345,12 @@ $('#dlGo').onclick=async()=>{
     const {jsPDF}=window.jspdf;const W=630.96,H=446.88;const doc=new jsPDF({orientation:'landscape',unit:'pt',format:[W,H],compress:true});
     const mode=document.querySelector('input[name=rng]:checked').value;let a0=1,a1=N;
     if(mode==='cur'){a0=a1=cur}else if(mode==='range'){a0=Math.max(1,Math.min(N,+$('#dlFrom').value||1));a1=Math.max(1,Math.min(N,+$('#dlTo').value||N));if(a1<a0)[a0,a1]=[a1,a0]}
-    const list=[];for(let p=a0;p<=a1;p++)list.push(p);const idx=p=>p-a0+1;
+    const list=[];for(let p=a0;p<=a1;p++){list.push(p);if(p===1&&mode==='all')list.push('new')}const pos=new Map(list.map((p,i)=>[p,i+1]));const idx=p=>pos.get(p);
     const cv=document.createElement('canvas');cv.width=1600;cv.height=1132;const cx=cv.getContext('2d');
     for(const p of list){
       const img=new Image();img.src=src(p);await img.decode();cx.drawImage(img,0,0,1600,1132);
-      if(p>a0)doc.addPage([W,H],'landscape');doc.addImage(cv.toDataURL('image/jpeg',.8),'JPEG',0,0,W,H,undefined,'FAST');
-      for(const[x,y,w,h,t]of(LINKS[p]||[])){if(typeof t==='number'){if(t>=a0&&t<=a1)doc.link(x*W,y*H,w*W,h*H,{pageNumber:idx(t)})}else if(/^https:/.test(t))doc.link(x*W,y*H,w*W,h*H,{url:t})}
+      if(p!==list[0])doc.addPage([W,H],'landscape');doc.addImage(cv.toDataURL('image/jpeg',.8),'JPEG',0,0,W,H,undefined,'FAST');
+      for(const[x,y,w,h,t]of(LINKS[p]||[])){if(typeof t==='number'){if(pos.has(t))doc.link(x*W,y*H,w*W,h*H,{pageNumber:idx(t)})}else if(/^https:/.test(t))doc.link(x*W,y*H,w*W,h*H,{url:t})}
       for(const m of MEDIA.filter(m=>m[0]===p))doc.link(m[1]*W,m[2]*H,m[3]*W,m[4]*H,{url:m[6]});
       {const k=idx(p),n=list.length;if(k%5===0||k===n){bar.firstChild.style.width=(k/n*100)+'%';msg.textContent=`בונה עמוד ${k} מתוך ${n}…`;await new Promise(r=>setTimeout(r))}}
     }
@@ -346,8 +364,9 @@ $('#dlGo').onclick=async()=>{
 // start
 const m0=location.hash.match(/^#p(\d+)$/);const start=m0?+m0[1]:(+store.get('als-page')||1);
 if(store.get('als-mode')==='scroll')document.body.classList.add('scroll');
-requestAnimationFrame(()=>go(start));
-if(!store.get('als-hint')&&document.body.classList.contains('coarse')){setTimeout(()=>toast('צביטה או הקשה כפולה להגדלה · סובבו את הטלפון לתצוגה רחבה'),900);store.set('als-hint','1')}
+requestAnimationFrame(()=>{if(location.hash==='#new')$('#snew').scrollIntoView({inline:'center',block:'start'});else go(start)});
+if(store.get('als-seen')!==VERSION.id)setTimeout(openNew,700);
+if(!store.get('als-hint')&&document.body.classList.contains('coarse')){setTimeout(()=>!$('#mNew').classList.contains('on')&&toast('צביטה או הקשה כפולה להגדלה · סובבו את הטלפון לתצוגה רחבה'),900);store.set('als-hint','1')}
 }
 </script>
 </body>
