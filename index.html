@@ -142,7 +142,7 @@ button,input{font:inherit;color:inherit}
 .tg.sec{background:none;color:var(--ink);border:1px solid var(--line)}
 .prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:14px;display:none}.prog i{display:block;height:100%;width:0;background:var(--red)}
 .pmsg{font-size:14px;color:var(--mut);margin-top:6px;min-height:20px}
-.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#16181c;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.toast{position:fixed;bottom:140px;left:50%;transform:translateX(-50%);background:#16181c;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
 </style>
 <div class="modal" id="mDl" role="dialog" aria-modal="true" aria-labelledby="dlT">
   <div class="card">
@@ -196,6 +196,13 @@ button,input{font:inherit;color:inherit}
 @media(hover:hover){.fab.mini:hover{padding:0 18px 0 16px;gap:10px}.fab.mini:hover span{max-width:140px;opacity:1}}
 </style>
 <button class="fab" id="fab" aria-label="תוכן עניינים"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תוכן עניינים</span></button>
+<style>
+.back{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);z-index:45;height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--bar);color:var(--ink);display:flex;align-items:center;gap:8px;font:700 15px/1 Heebo,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1.5px solid var(--red);transition:opacity .2s,transform .2s}
+.back svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.back.gone,.back.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
+.back:active{transform:scale(.95)}.back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<button class="back gone" id="back" aria-label="חזרה לעמוד הקודם"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span></span></button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -226,11 +233,16 @@ function setCur(p){cur=p;pgIn.value=p;store.set('als-page',p);if(location.hash!=
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.55){if(e.target.id==='snew'){cur=1;pgIn.value='';pgIn.placeholder='חדש';if(location.hash!=='#new')history.replaceState(null,'','#new')}else setCur(+e.target.id.slice(1))}},{root:flip,threshold:[.55]});
 document.querySelectorAll('.slide').forEach(s=>io.observe(s));
 function go(p,smooth){p=Math.max(1,Math.min(N,p|0));const el=$('#s'+p);if(!el)return;el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start',inline:'center'});setCur(p)}
+const BACK=[];
+function jump(t){t=Math.max(1,Math.min(N,t|0));const from=($('#snew')&&location.hash==='#new')?'new':cur;if(t!==from){BACK.push(from);try{history.pushState({als:1},'','#p'+t)}catch(_){}}go(t);showBack()}
+function showBack(){const b=$('#back');if(!b)return;const t=BACK[BACK.length-1];if(t===undefined){b.classList.add('gone');return}b.querySelector('span').textContent=t==='new'?'חזרה ל"מה חדש"':'חזרה לעמ\' '+t;b.classList.remove('gone')}
+function goBack(){const t=BACK.pop();if(t===undefined)return;if(t==='new')$('#snew').scrollIntoView({inline:'center',block:'start'});else{go(t);flash(t)}try{history.replaceState(null,'',t==='new'?'#new':'#p'+t)}catch(_){}showBack()}
 function flash(p){const pg=$('#s'+p+' .pg');if(!pg)return;pg.classList.remove('flash');void pg.offsetWidth;pg.classList.add('flash')}
-flip.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();go(+a.dataset.go);}});
+flip.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();jump(+a.dataset.go);}});
 $('#bPrev').onclick=$('#nP').onclick=()=>go(cur-1,true);$('#bNext').onclick=$('#nN').onclick=()=>go(cur+1,true);
 pgIn.addEventListener('change',()=>go(+pgIn.value));pgIn.addEventListener('focus',()=>pgIn.select());
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(zoom.classList.contains('on')){if(e.key==='ArrowLeft')zPage(1);if(e.key==='ArrowRight')zPage(-1);if(e.key==='Escape')closeZoom();if(e.key==='+'||e.key==='=')zoomAt(S*1.4,innerWidth/2,innerHeight/2,true);if(e.key==='-')zoomAt(S/1.4,innerWidth/2,innerHeight/2,true);return}if(e.key==='ArrowLeft')go(cur+1,true);if(e.key==='ArrowRight')go(cur-1,true);if(e.key==='Escape')closeAll()});
+addEventListener('popstate',()=>{const m=location.hash.match(/^#p(\d+)$/),h=location.hash==='#new'?'new':(m?+m[1]:null);if(h!==null&&BACK[BACK.length-1]===h){BACK.pop();showBack()}});
 addEventListener('hashchange',()=>{if(location.hash==='#new'){$('#snew').scrollIntoView({inline:'center',block:'start'});return}const m=location.hash.match(/^#p(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
 // view mode
 function setMode(m){document.body.classList.toggle('scroll',m==='scroll');store.set('als-mode',m);const p=cur;requestAnimationFrame(()=>go(p))}
@@ -276,7 +288,7 @@ addEventListener('mousemove',e=>{if(!md)return;const dx=e.clientX-md.x,dy=e.clie
 addEventListener('mouseup',()=>{setTimeout(()=>md=null)});
 zoom.addEventListener('dblclick',e=>{e.preventDefault();if(S>1.3){S=1;TX=0;TY=0;clampT();apply(true)}else zoomAt(2.6,e.clientX,e.clientY,true)});
 zoom.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&((md&&md.m)||(S>1.02&&g&&g.moved))){e.preventDefault();e.stopPropagation();return}
-  const ag=e.target.closest('a[data-go]');if(ag){e.preventDefault();loadZ(+ag.dataset.go);S=1;TX=0;TY=0;clampT();apply(false);setCur(zp);go(zp)}},true);
+  const ag=e.target.closest('a[data-go]');if(ag){e.preventDefault();const from=zp;loadZ(+ag.dataset.go);S=1;TX=0;TY=0;clampT();apply(false);if(zp!==from){BACK.push(from);try{history.pushState({als:1},'','#p'+zp)}catch(_){}}setCur(zp);go(zp);showBack()}},true);
 // entering the viewer from the book: pinch (continues seamlessly), double-tap, or ctrl+wheel
 flip.addEventListener('touchstart',e=>{if(e.touches.length===2){const pg=e.target.closest('.pg');if(!pg||pg.dataset.p==='new')return;e.preventDefault();openZoom(+pg.dataset.p);startPinch(e.touches)}},{passive:false});
 flip.addEventListener('touchmove',e=>{if(zoom.classList.contains('on')&&g&&g.k==='pinch'&&e.touches.length===2){e.preventDefault();const t=e.touches,m=mid(t),ns=Math.max(.7,Math.min(MAXS,g.s0*dist(t)/g.d0)),b=base();const ox=b.x+g.tx0,oy=b.y+g.ty0;TX=m.x-(g.m0.x-ox)*ns/g.s0-b.x;TY=m.y-(g.m0.y-oy)*ns/g.s0-b.y;S=ns;if(S>=1)clampT();apply(false)}},{passive:false});
@@ -298,7 +310,7 @@ $('#bSearch').onclick=()=>{openDr('#dSearch');loadIdx();setTimeout(()=>$('#q').f
 $('#tocList').innerHTML=`<div class="ch open" style="--c:var(--red)"><button aria-expanded="true"><span>שער, פתח דבר ומבנה העמוד</span></button><ul><li><a href="#p1" data-go="1"><span>שער</span><i>1</i></a></li><li><a href="#p2" data-go="2"><span>פתח דבר</span><i>2</i></a></li><li><a href="#p4" data-go="4"><span>הסבר כללי על מבנה העמוד</span><i>4</i></a></li><li><a href="#p5" data-go="5"><span>תוכן עניינים כללי</span><i>5</i></a></li></ul></div>`+
 TOC.map(c=>`<div class="ch" style="--c:${c.c}"><button aria-expanded="false"><b>${esc(c.ch)}</b><span>${esc(c.t)}</span><i>${c.p}</i></button><ul><li><a href="#p${c.p}" data-go="${c.p}"><span>תוכן הפרק</span><i>${c.p}</i></a></li>${c.items.map(([n,t])=>typeof t==='number'?`<li><a href="#p${t}" data-go="${t}"><span>${esc(n)}</span><i>${t}</i></a></li>`:`<li><a class="ext" href="${esc(t)}" target="_blank" rel="noopener"><span>${esc(n)}</span></a></li>`).join('')}</ul></div>`).join('');
 $('#tocList').addEventListener('click',e=>{const b=e.target.closest('.ch>button');if(b){const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));return}
-  const a=e.target.closest('a[data-go]');if(a){e.preventDefault();closeAll();go(+a.dataset.go);flash(+a.dataset.go)}});
+  const a=e.target.closest('a[data-go]');if(a){e.preventDefault();closeAll();jump(+a.dataset.go);flash(+a.dataset.go)}});
 // search
 let IDX=null,loading=null;
 const NM={'ס':'ט','ע':'ט','ש':'ט','ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ','ו':'','י':''};
@@ -317,7 +329,7 @@ let tmr;function run(){clearTimeout(tmr);tmr=setTimeout(()=>{const q=$('#q').val
   $('#sinfo').textContent=hits.length?`נמצאו ${hits.length} עמודים`:'לא נמצאו תוצאות';
   box.innerHTML=hits.slice(0,80).map(([,r])=>`<a href="#p${r.p}" data-go="${r.p}"><b>עמ' ${r.p}</b><em>${esc(chapterOf(r.p))}</em><p>${snippet(r.t,terms)}</p></a>`).join('')},140)}
 $('#q').addEventListener('input',run);
-$('#res').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();if(innerWidth<900)closeAll();go(+a.dataset.go);flash(+a.dataset.go)}});
+$('#res').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();if(innerWidth<900)closeAll();jump(+a.dataset.go);flash(+a.dataset.go)}});
 // media viewer (videos, audio, calculator open inside the book)
 function ytEmbed(u){const v=u.match(/[?&]v=([\w-]+)/),l=u.match(/[?&]list=([\w-]+)/);return v?`https://www.youtube-nocookie.com/embed/${v[1]}?autoplay=1&rel=0`:l?`https://www.youtube-nocookie.com/embed/videoseries?list=${l[1]}&rel=0`:null}
 function openMedia(kind,url,label){const B=$('#mvB');B.className='mvb';$('#mvT').textContent=label||'';$('#mvO').href=url;
@@ -336,12 +348,12 @@ let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDef
 function openNew(){$('#mNew').classList.add('on');store.set('als-seen',VERSION.id)}
 $('#bNew').onclick=openNew;$('#nwX').onclick=()=>$('#mNew').classList.remove('on');
 $('#nwPage').onclick=()=>{$('#mNew').classList.remove('on');$('#snew').scrollIntoView({inline:'center',block:'start'})};
-$('#mNew').addEventListener('click',e=>{if(e.target.id==='mNew'){$('#mNew').classList.remove('on');return}const a=e.target.closest('a[data-go]');if(a){e.preventDefault();$('#mNew').classList.remove('on');go(+a.dataset.go);flash(+a.dataset.go)}});
+$('#mNew').addEventListener('click',e=>{if(e.target.id==='mNew'){$('#mNew').classList.remove('on');return}const a=e.target.closest('a[data-go]');if(a){e.preventDefault();$('#mNew').classList.remove('on');jump(+a.dataset.go);flash(+a.dataset.go)}});
 // floating contents button
-const fab=$('#fab');fab.onclick=()=>openDr('#dToc');
+const fab=$('#fab');fab.onclick=()=>openDr('#dToc');$('#back').onclick=()=>{if(zoom.classList.contains('on'))closeZoom();goBack()};
 setTimeout(()=>fab.classList.add('mini'),4000);
 ['touchstart','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>setTimeout(()=>fab.classList.add('mini'),1200),{passive:true,once:true}));
-new MutationObserver(()=>fab.classList.toggle('hide',!!document.querySelector('.dr.on,.modal.on,.mv.on'))).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{const h=!!document.querySelector('.dr.on,.modal.on,.mv.on');fab.classList.toggle('hide',h);$('#back').classList.toggle('hide',h)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 // toast
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m.length>30?4200:1600)}
 // download (PDF built in the browser from the live pages)
