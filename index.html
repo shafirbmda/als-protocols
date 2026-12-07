@@ -142,7 +142,7 @@ button,input{font:inherit;color:inherit}
 .tg.sec{background:none;color:var(--ink);border:1px solid var(--line)}
 .prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:14px;display:none}.prog i{display:block;height:100%;width:0;background:var(--red)}
 .pmsg{font-size:14px;color:var(--mut);margin-top:6px;min-height:20px}
-.toast{position:fixed;bottom:140px;left:50%;transform:translateX(-50%);background:#16181c;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.toast{position:fixed;bottom:140px;left:50%;transform:translateX(-50%);background:#16181c;color:#fff;padding:10px 18px;border-radius:22px;font-size:15px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:min(90vw,440px);text-align:center}.toast.on{opacity:1}
 </style>
 <div class="modal" id="mDl" role="dialog" aria-modal="true" aria-labelledby="dlT">
   <div class="card">
@@ -185,6 +185,56 @@ button,input{font:inherit;color:inherit}
   </div>
   <div class="pmsg">עמודים שעודכנו מסומנים בתווית "עודכן ינואר 2027".</div>
   <div class="row"><button class="tg" id="nwX">הבנתי</button><button class="tg sec" id="nwPage">לעמוד "מה חדש" בספר</button></div>
+</div></div>
+<style>
+.fbb{position:fixed;right:max(20px,calc(env(safe-area-inset-right) + 4px));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);z-index:45;width:48px;height:48px;border-radius:50%;border:2px solid var(--red);background:var(--bar);color:var(--red);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:opacity .2s,transform .15s}
+.fbb svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fbb.hide{opacity:0;pointer-events:none;transform:scale(.8)}.fbb:active{transform:scale(.92)}
+.fbb.pulse{animation:fbp 1.6s ease-out 4}
+@keyframes fbp{0%{box-shadow:0 0 0 0 rgba(216,35,42,.55)}100%{box-shadow:0 0 0 16px rgba(216,35,42,0)}}
+.fbn{position:fixed;right:calc(max(20px,env(safe-area-inset-right)) + 58px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 72px);z-index:45;background:#16181c;color:#fff;border-radius:14px;padding:9px 12px 9px 34px;font-size:14.5px;line-height:1.35;max-width:min(260px,calc(100vw - 100px));box-shadow:0 6px 18px rgba(0,0,0,.3);display:none;cursor:pointer}
+.fbn.on{display:block}.fbn button{position:absolute;left:6px;top:6px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:13px;line-height:24px;padding:0}
+.fbf{display:grid;gap:12px;margin-top:10px}
+.fbf .lbl{font-weight:700;font-size:15px;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;cursor:pointer;font-size:15px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);font-weight:700}
+.chips label:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.fbf input[type=text],.fbf input[type=number],.fbf textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:inherit}
+.fbf input[type=number]{width:96px;text-align:center}
+.fbf textarea{min-height:120px;resize:vertical;line-height:1.45}
+.fbf .cnt{font-size:12.5px;color:var(--mut);text-align:left;margin-top:2px}
+.fbf .who{display:grid;gap:8px}
+.fbhp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.fbmsg{min-height:20px;font-size:14px;font-weight:700}.fbmsg.err{color:var(--red)}.fbmsg.ok{color:#2e7d32}
+</style>
+<button class="fbb" id="fbb" aria-label="משוב: הצעה, טעות או תקלה" title="משוב" hidden><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.01"/></svg></button>
+<div class="fbn" id="fbn" role="status"><button id="fbnX" aria-label="סגור">✕</button>מצאתם טעות? יש לכם הצעה לשיפור? ספרו לנו כאן</div>
+<div class="modal" id="mFb" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="card">
+  <h3 id="fbT">משוב על האוגדן</h3>
+  <div class="pmsg" style="margin-top:0">הצעה לשיפור, טעות בכתוב באוגדן או תקלה – הדיווח מגיע לצוות העורך של האוגדן. <b>הטופס לא מיועד להתייעצות רפואית.</b></div>
+  <form class="fbf" id="fbF" novalidate>
+    <div><div class="lbl">סוג הדיווח</div><div class="chips" id="fbType">
+      <label><input type="radio" name="fbt" value="טעות בתוכן קליני">טעות בתוכן קליני</label>
+      <label><input type="radio" name="fbt" value="הצעה לשיפור">הצעה לשיפור</label>
+      <label><input type="radio" name="fbt" value="תקלה טכנית">תקלה טכנית</label>
+      <label><input type="radio" name="fbt" value="אחר">אחר</label></div></div>
+    <div class="warn" id="fbClin" hidden style="margin:0"><b>זה לא ערוץ להתייעצות רפואית.</b><br>כאן מדווחים על טעות בכתוב באוגדן (מינון, נוסח, מספור וכד׳), כדי שנתקן אותה. הדיווח מועבר במייל לצוות העורך, אבל אין עליו מענה בזמן אמת. בכל שאלה לגבי טיפול במטופל, פעלו לפי הנוהל הרגיל – מוקד או רופא.</div>
+    <div><div class="lbl"><label for="fbPg">עמוד באוגדן</label></div><input type="number" id="fbPg" min="1" max="345" inputmode="numeric"></div>
+    <div><div class="lbl"><label for="fbTx">תיאור</label></div><textarea id="fbTx" maxlength="1000" placeholder="מה מצאתם, איפה בעמוד, ומה צריך להיות לדעתכם?"></textarea><div class="cnt" id="fbCnt">0 תווים מתוך 1000 (לפחות 20)</div></div>
+    <div><div class="lbl">פרטי השולח</div><div class="chips">
+      <label><input type="radio" name="fbm" value="anon" checked>אנונימי</label>
+      <label><input type="radio" name="fbm" value="named">עם שם</label></div></div>
+    <div class="who" id="fbWho" hidden>
+      <input type="text" id="fbNm" maxlength="80" placeholder="שם" autocomplete="name">
+      <input type="text" id="fbCt" maxlength="120" placeholder="טלפון או מייל, אם תרצו שנחזור אליכם" autocomplete="email">
+    </div>
+    <input class="fbhp" type="text" id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="pmsg" id="fbPriv" style="margin:0">בדיווח אנונימי לא נשלח שום פרט מזהה. מצורפים רק גרסת האוגדן, מספר העמוד וסוג המכשיר (נייד/מחשב). אפשר לשלוח עד 3 דיווחים ביום.</div>
+    <div class="fbmsg" id="fbMsg" aria-live="polite"></div>
+    <div class="row" style="margin-top:0"><button class="tg" id="fbGo" type="submit">שליחה</button><button class="tg sec" id="fbX" type="button">ביטול</button></div>
+  </form>
 </div></div>
 <style>.nw{display:grid;gap:8px;margin-top:12px}.nw a{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;border-inline-start:4px solid var(--red)}.nw a:hover{background:color-mix(in srgb,var(--red) 6%,transparent)}.nw b{font-size:17px}.nw span{font-size:14.5px;color:var(--mut);line-height:1.4}.nw i{font-style:normal;font-size:13px;color:var(--red);font-weight:700}</style>
 <style>
@@ -303,7 +353,7 @@ $('#bZoom').onclick=()=>openZoom(cur,innerWidth/2,innerHeight/2,2);
 // drawers
 const scrim=$('#scrim');
 function openDr(id){closeAll();$(id).classList.add('on');scrim.classList.add('on')}
-function closeAll(){$('#mNew')&&$('#mNew').classList.remove('on');if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
+function closeAll(){$('#mFb')&&$('#mFb').classList.remove('on');$('#mNew')&&$('#mNew').classList.remove('on');if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
 scrim.onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('#bToc').onclick=()=>openDr('#dToc');
 $('#bSearch').onclick=()=>{openDr('#dSearch');loadIdx();setTimeout(()=>$('#q').focus(),120)};
@@ -395,6 +445,49 @@ if(store.get('als-mode')==='scroll')document.body.classList.add('scroll');
 requestAnimationFrame(()=>{if(location.hash==='#new')$('#snew').scrollIntoView({inline:'center',block:'start'});else go(start)});
 if(store.get('als-seen')!==VERSION.id)setTimeout(openNew,700);
 if(!store.get('als-hint')&&document.body.classList.contains('coarse')){setTimeout(()=>!$('#mNew').classList.contains('on')&&toast('צביטה או הקשה כפולה להגדלה · סובבו את הטלפון לתצוגה רחבה'),900);store.set('als-hint','1')}
+/* ---------- משוב ---------- */
+const FB_URL='https://script.google.com/macros/s/AKfycby9MyD2mqrgYcPT5x_ILaAc0OnVia-SXJ-s2lW3Sju3UxmiJBEtSMGG8hOCgkAyVjOMdA/exec',FB_LAUNCH='2026-12-07',FB_MAX=3;
+(function(){
+ if(!FB_URL||FB_URL.startsWith('__'))return;
+ const fbb=$('#fbb'),fbn=$('#fbn'),m=$('#mFb'),F=$('#fbF'),tx=$('#fbTx'),msg=$('#fbMsg');let opened=0;
+ fbb.hidden=false;
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const used=()=>{const v=(store.get('als-fb-day')||'').split('|');return v[0]===today()?+v[1]||0:0};
+ const use=()=>store.set('als-fb-day',today()+'|'+(used()+1));
+ const say=(t,c)=>{msg.textContent=t;msg.className='fbmsg'+(c?' '+c:'')};
+ const upd=()=>{const n=tx.value.trim().length;$('#fbCnt').textContent=n+' תווים מתוך 1000'+(n<20?' (לפחות 20)':'')};
+ function open(){fbn.classList.remove('on');F.reset();$('#fbWho').hidden=true;$('#fbClin').hidden=true;$('#fbPg').value=location.hash==='#new'?'':cur;upd();say('');$('#fbGo').disabled=false;opened=Date.now();m.classList.add('on');
+  if(used()>=FB_MAX){say('שלחתם היום 3 דיווחים – אפשר לשלוח שוב מחר. תודה!','err');$('#fbGo').disabled=true}}
+ const close=()=>m.classList.remove('on');
+ fbb.onclick=open;$('#fbX').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
+ tx.oninput=upd;
+ F.addEventListener('change',e=>{if(e.target.name==='fbm')$('#fbWho').hidden=e.target.value!=='named';if(e.target.name==='fbt')$('#fbClin').hidden=e.target.value!=='טעות בתוכן קליני'});
+ async function post(p){const r=await fetch(FB_URL,{method:'POST',body:JSON.stringify(p)});return r.json()}
+ const Q={get(){try{return JSON.parse(store.get('als-fb-q')||'[]')}catch(e){return[]}},set(a){store.set('als-fb-q',JSON.stringify(a))}};
+ async function flush(){const q=Q.get();if(!q.length||!navigator.onLine)return;const rest=[];for(const p of q){try{const j=await post(p);if(!j.ok&&j.err==='server')rest.push(p)}catch(e){rest.push(p)}}Q.set(rest);if(rest.length<q.length)toast('דיווח שנשמר במכשיר נשלח ✓')}
+ addEventListener('online',flush);setTimeout(flush,5000);
+ F.onsubmit=async e=>{e.preventDefault();
+  const t=(F.querySelector('[name=fbt]:checked')||{}).value,mode=F.querySelector('[name=fbm]:checked').value,text=tx.value.trim();
+  if(!t)return say('בחרו את סוג הדיווח','err');
+  if(text.length<20)return say('כתבו תיאור של 20 תווים לפחות, כדי שנוכל לטפל בדיווח','err');
+  if(mode==='named'&&!$('#fbNm').value.trim())return say('כתבו שם, או בחרו "אנונימי"','err');
+  if(used()>=FB_MAX)return say('שלחתם היום 3 דיווחים – אפשר לשלוח שוב מחר','err');
+  const p={type:t,page:String($('#fbPg').value||''),text,mode,name:mode==='named'?$('#fbNm').value.trim():'',contact:mode==='named'?$('#fbCt').value.trim():'',ver:VERSION.label,dev:document.body.classList.contains('coarse')?'נייד':'מחשב',hp:$('#fbHp').value,ms:Date.now()-opened};
+  if(!navigator.onLine){const q=Q.get();q.push(p);Q.set(q);use();close();toast('אין רשת כרגע – הדיווח נשמר ויישלח אוטומטית כשתחזור רשת');return}
+  $('#fbGo').disabled=true;say('שולח…');
+  try{const j=await post(p);
+   if(j.ok){use();close();toast(t==='טעות בתוכן קליני'?'תודה! הדיווח הועבר לצוות העורך לבדיקה ותיקון ✓':'תודה! הדיווח התקבל ✓');return}
+   $('#fbGo').disabled=false;
+   say({cap:'התקבלו היום הרבה דיווחים. נסו שוב מחר – תודה!',short:'התיאור קצר מדי',fast:'נסו לשלוח שוב בעוד רגע'}[j.err]||'משהו השתבש. נסו שוב בעוד כמה דקות','err')
+  }catch(err){const q=Q.get();q.push(p);Q.set(q);use();close();toast('החיבור נכשל – הדיווח נשמר ויישלח אוטומטית בהמשך')}};
+ // תזכורת: שבועיים מההשקה, ואחר כך בימי ראשון. פעם ביום לכל היותר.
+ const days=(Date.now()-new Date(FB_LAUNCH+'T00:00:00').getTime())/864e5;
+ if((days>=0&&days<14)||new Date().getDay()===0){if(store.get('als-fb-nudge')!==today())setTimeout(()=>{
+   if(document.querySelector('.dr.on,.modal.on,.mv.on,#zoom.on'))return;
+   store.set('als-fb-nudge',today());fbn.classList.add('on');fbb.classList.add('pulse');setTimeout(()=>fbn.classList.remove('on'),12000)},20000)}
+ fbn.onclick=e=>{if(e.target.id==='fbnX'){fbn.classList.remove('on');return}open()};
+ new MutationObserver(()=>{const h=!!document.querySelector('.dr.on,.modal.on,.mv.on');if(fbb.classList.contains('hide')!==h)fbb.classList.toggle('hide',h);if(h&&fbn.classList.contains('on'))fbn.classList.remove('on')}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
 }
 </script>
 </body>
