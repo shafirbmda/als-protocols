@@ -243,6 +243,10 @@ button,input{font:inherit;color:inherit}
   <div class="row"><button class="tg" id="iosX" type="button">הבנתי</button></div>
 </div></div>
 <style>.iosl{margin:6px 0 0;padding-inline-start:22px;display:grid;gap:10px;font-size:16px;line-height:1.5}.ishare{width:22px;height:22px;vertical-align:-5px;stroke:#0a84ff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<div class="modal" id="mMsg" role="dialog" aria-modal="true" aria-labelledby="msgT"><div class="card">
+  <h3 id="msgT">הודעות</h3><div id="msgList" class="msgl"></div>
+  <div class="row"><button class="tg" id="msgX" type="button">סגירה</button></div>
+</div></div>
 <div class="modal" id="mFb" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="card">
   <h3 id="fbT">משוב על האוגדן</h3>
   <div class="pmsg" style="margin-top:0">הצעה לשיפור, טעות בכתוב באוגדן או תקלה – הדיווח מגיע לצוות העורך של האוגדן. <b>הטופס לא מיועד להתייעצות רפואית.</b></div>
@@ -276,6 +280,17 @@ button,input{font:inherit;color:inherit}
 .fab.mini{padding:0 15px;gap:0}.fab.mini span{max-width:0;opacity:0}
 .fab:active{transform:scale(.94)}.fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--red)}
 .fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+.fm .mc{font-style:normal;background:var(--red);color:#fff;border-radius:10px;min-width:20px;height:20px;padding:0 6px;font-size:12.5px;display:none;place-items:center;margin-inline-start:2px}
+.fm .mc.on{display:grid}
+.fab .dot{position:absolute;top:-3px;left:-3px;width:16px;height:16px;border-radius:50%;background:#ffd400;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);display:none}
+.fab.unread .dot{display:block}
+.msgl{display:grid;gap:12px;margin:10px 0 4px}
+.msgi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.msgi.new{border-inline-start:4px solid var(--red)}
+.msgi time{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}
+.msgi b{display:block;font-size:16.5px;margin-bottom:4px}
+.msgi p{margin:0;font-size:15px;line-height:1.5;white-space:pre-line}
+.msgi a{display:inline-block;margin-top:8px;color:var(--red);font-weight:700}
 .fab.pulse{animation:fbp 1.6s ease-out 4}.fab.open svg{transform:rotate(90deg)}.fab svg{transition:transform .2s}
 .fm{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);z-index:46;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .16s,transform .16s}
 .fm.on{opacity:1;pointer-events:auto;transform:none}
@@ -285,10 +300,11 @@ button,input{font:inherit;color:inherit}
 .fm button[hidden]{display:none}
 @media(hover:hover){.fab.mini:hover{padding:0 18px 0 16px;gap:10px}.fab.mini:hover span{max-width:140px;opacity:1}}
 </style>
-<button class="fab" id="fab" aria-label="תפריט" aria-expanded="false" aria-controls="fm"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תפריט</span></button>
+<button class="fab" id="fab" aria-label="תפריט" aria-expanded="false" aria-controls="fm"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תפריט</span><i class="dot" aria-hidden="true"></i></button>
 <div class="fm" id="fm" role="menu">
  <button role="menuitem" data-a="toc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>תוכן עניינים</button>
  <button role="menuitem" data-a="ask"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>שאל את האוגדן</button>
+ <button role="menuitem" data-a="msg" id="fmMsg" hidden><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>הודעות<i class="mc" id="msgN"></i></button>
  <button role="menuitem" data-a="fb" id="fmFb" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>משוב</button>
 </div>
 <style>
@@ -397,7 +413,7 @@ $('#bZoom').onclick=()=>openZoom(cur,innerWidth/2,innerHeight/2,2);
 // drawers
 const scrim=$('#scrim');
 function openDr(id){closeAll();$(id).classList.add('on');scrim.classList.add('on')}
-function closeAll(){$('#mIos')&&$('#mIos').classList.remove('on');$('#mFb')&&$('#mFb').classList.remove('on');$('#mNew')&&$('#mNew').classList.remove('on');if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
+function closeAll(){$('#mMsg')&&$('#mMsg').classList.remove('on');$('#mIos')&&$('#mIos').classList.remove('on');$('#mFb')&&$('#mFb').classList.remove('on');$('#mNew')&&$('#mNew').classList.remove('on');if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
 scrim.onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('#bToc').onclick=()=>openDr('#dToc');
 $('#bSearch').onclick=()=>{openDr('#dSearch');loadIdx();setTimeout(()=>$('#q').focus(),120)};
@@ -480,6 +496,17 @@ $('#q').addEventListener('input',run);
 $('#res').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();if(innerWidth<900)closeAll();jump(+a.dataset.go);flash(+a.dataset.go)}});
 $('#asx').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;run()}});
 
+// messages: quiet announcements (messages.json) – a dot on the menu, never a popup
+let MSGS=[];const seenMsgs=()=>{try{return JSON.parse(store.get('als-msg-seen')||'[]')}catch(e){return[]}};
+function msgBadge(){const seen=new Set(seenMsgs()),n=MSGS.filter(m=>!seen.has(m.id)).length;$('#fmMsg').hidden=!MSGS.length;
+  $('#msgN').textContent=n;$('#msgN').classList.toggle('on',n>0);$('#fab').classList.toggle('unread',n>0)}
+function openMsgs(){const seen=new Set(seenMsgs());
+  $('#msgList').innerHTML=MSGS.map(m=>`<div class="msgi${seen.has(m.id)?'':' new'}"><time>${esc(m.date||'')}</time><b>${esc(m.title||'')}</b><p>${esc(m.body||'')}</p>${m.page?`<a href="#p${+m.page}" data-go="${+m.page}">לעמוד ${+m.page} ›</a>`:''}</div>`).join('');
+  $('#mMsg').classList.add('on');store.set('als-msg-seen',JSON.stringify(MSGS.map(m=>m.id)));msgBadge()}
+$('#msgX').onclick=()=>$('#mMsg').classList.remove('on');
+$('#mMsg').addEventListener('click',e=>{if(e.target.id==='mMsg')$('#mMsg').classList.remove('on');const a=e.target.closest('a[data-go]');if(a){e.preventDefault();$('#mMsg').classList.remove('on');jump(+a.dataset.go)}});
+fetch('messages.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(d=>{MSGS=(Array.isArray(d)?d:[]).filter(m=>m&&m.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));msgBadge()}).catch(()=>{});
+
 // voice search (Web Speech API, where the browser offers it; Hebrew)
 (function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const mic=$('#mic');if(!SR||!mic)return;mic.hidden=false;let rec=null;
  mic.onclick=()=>{if(rec){rec.stop();return}
@@ -514,7 +541,7 @@ const fab=$('#fab'),fm=$('#fm');
 function fmShow(on){fm.classList.toggle('on',on);fab.classList.toggle('open',on);fab.setAttribute('aria-expanded',on);if(on){fab.classList.remove('pulse');const n=$('#fbn');if(n)n.classList.remove('on')}}
 fab.onclick=e=>{e.stopPropagation();fmShow(!fm.classList.contains('on'))};
 fm.onclick=e=>{const b=e.target.closest('button');if(!b)return;fmShow(false);const a=b.dataset.a;
-  if(a==='toc')openDr('#dToc');else if(a==='ask')$('#bSearch').onclick();else if(a==='fb'&&window.openFeedback)window.openFeedback()};
+  if(a==='toc')openDr('#dToc');else if(a==='ask')$('#bSearch').onclick();else if(a==='fb'&&window.openFeedback)window.openFeedback();else if(a==='msg')openMsgs()};
 document.addEventListener('click',e=>{if(fm.classList.contains('on')&&!fm.contains(e.target)&&e.target!==fab)fmShow(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')fmShow(false)});$('#back').onclick=()=>{if(zoom.classList.contains('on'))closeZoom();goBack()};
 setTimeout(()=>fab.classList.add('mini'),4000);
