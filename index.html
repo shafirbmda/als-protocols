@@ -119,6 +119,20 @@ button,input{font:inherit;color:inherit}
 .res a:hover{background:color-mix(in srgb,var(--red) 7%,transparent)}
 .res b{font-size:14px;color:var(--red)}.res em{font-style:normal;color:var(--mut);font-size:13px;margin-inline-start:6px}
 .res p{margin:3px 0 0;font-size:14.5px;line-height:1.45}
+.res a.rtop{border-inline-start:4px solid var(--red)}
+.res .rt{display:block;font-weight:800;font-size:16px;margin-bottom:2px}
+.asx{padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.asx div{width:100%;color:var(--mut);font-size:13px}
+.asx button{border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:18px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.qrow{display:flex;gap:8px;align-items:center}.qrow input{flex:1;min-width:0}
+.mic{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.mic svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mic.rec{background:var(--red);border-color:var(--red);animation:fbp 1.4s ease-out infinite}.mic.rec svg{stroke:#fff}
+.mic[hidden]{display:none}
+.asx[hidden]{display:none}
+#dSearch .db{flex:1;min-height:0;overflow:auto}
+.fbb{display:none!important}
+.asn{padding:10px 16px;font-size:12.5px;color:var(--mut);border-top:1px solid var(--line)}
 .res mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .scrim{position:fixed;inset:59px 0 0 0;background:rgba(0,0,0,.3);z-index:25;display:none}.scrim.on{display:block}
 </style>
@@ -127,10 +141,12 @@ button,input{font:inherit;color:inherit}
   <div class="dh"><h2>תוכן עניינים</h2><button class="ib" data-close aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db" id="tocList"></div>
 </aside>
-<aside class="dr" id="dSearch" aria-label="חיפוש">
-  <div class="dh"><h2>חיפוש באוגדן</h2><button class="ib" data-close aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="sbox"><input id="q" type="search" placeholder="תרופה, פרוטוקול, מינון…" autocomplete="off"><div class="sinfo" id="sinfo">טוען את אינדקס החיפוש…</div></div>
+<aside class="dr" id="dSearch" aria-label="שאל את האוגדן">
+  <div class="dh"><h2>שאל את האוגדן</h2><button class="ib" data-close aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sbox"><div class="qrow"><input id="q" type="search" placeholder="שאלו שאלה, למשל: מינון אדרנלין באנפילקסיס בילדים" autocomplete="off" enterkeyhint="search"><button type="button" class="mic" id="mic" hidden aria-label="חיפוש קולי" title="חיפוש קולי"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button></div><div class="sinfo" id="sinfo">טוען את האינדקס…</div></div>
+  <div class="asx" id="asx"><div>דוגמאות:</div><button type="button">מינון אדרנלין באנפילקסיס בילדים</button><button type="button">טיפול בפרכוסים</button><button type="button">אמיודרון ב־VF</button><button type="button">כוויות ילדים לאן לפנות</button><button type="button">קטמין לשיכוך כאב</button><button type="button">היפוגליקמיה תינוק</button></div>
   <div class="db res" id="res"></div>
+  <div class="asn">התוצאות מגיעות רק מתוך האוגדן. פתחו את העמוד לקריאת ההנחיה המלאה.</div>
 </aside>
 
 <style>
@@ -196,7 +212,7 @@ button,input{font:inherit;color:inherit}
 .fbb.hide{opacity:0;pointer-events:none;transform:scale(.8)}.fbb:active{transform:scale(.92)}
 .fbb.pulse{animation:fbp 1.6s ease-out 4}
 @keyframes fbp{0%{box-shadow:0 0 0 0 rgba(216,35,42,.55)}100%{box-shadow:0 0 0 16px rgba(216,35,42,0)}}
-.fbn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 124px);z-index:45;background:#16181c;color:#fff;border-radius:14px;padding:9px 12px 9px 34px;font-size:14.5px;line-height:1.35;max-width:min(260px,calc(100vw - 100px));box-shadow:0 6px 18px rgba(0,0,0,.3);display:none;cursor:pointer}
+.fbn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 70px);z-index:45;background:#16181c;color:#fff;border-radius:14px;padding:9px 12px 9px 34px;font-size:14.5px;line-height:1.35;max-width:min(260px,calc(100vw - 100px));box-shadow:0 6px 18px rgba(0,0,0,.3);display:none;cursor:pointer}
 .fbn.on{display:block}.fbn button{position:absolute;left:6px;top:6px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:13px;line-height:24px;padding:0}
 .fbf{display:grid;gap:12px;margin-top:10px}
 .fbf .lbl{font-weight:700;font-size:15px;margin-bottom:4px}
@@ -260,9 +276,21 @@ button,input{font:inherit;color:inherit}
 .fab.mini{padding:0 15px;gap:0}.fab.mini span{max-width:0;opacity:0}
 .fab:active{transform:scale(.94)}.fab:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--red)}
 .fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+.fab.pulse{animation:fbp 1.6s ease-out 4}.fab.open svg{transform:rotate(90deg)}.fab svg{transition:transform .2s}
+.fm{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);z-index:46;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .16s,transform .16s}
+.fm.on{opacity:1;pointer-events:auto;transform:none}
+.fm button{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 16px;border:0;border-radius:24px;background:#fff;color:#16181c;font:700 16px/1 Heebo,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.fm button svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fm button:active{transform:scale(.96)}
+.fm button[hidden]{display:none}
 @media(hover:hover){.fab.mini:hover{padding:0 18px 0 16px;gap:10px}.fab.mini:hover span{max-width:140px;opacity:1}}
 </style>
-<button class="fab" id="fab" aria-label="תוכן עניינים"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תוכן עניינים</span></button>
+<button class="fab" id="fab" aria-label="תפריט" aria-expanded="false" aria-controls="fm"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תפריט</span></button>
+<div class="fm" id="fm" role="menu">
+ <button role="menuitem" data-a="toc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>תוכן עניינים</button>
+ <button role="menuitem" data-a="ask"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>שאל את האוגדן</button>
+ <button role="menuitem" data-a="fb" id="fmFb" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>משוב</button>
+</div>
 <style>
 .back{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);z-index:45;height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--bar);color:var(--ink);display:flex;align-items:center;gap:8px;font:700 15px/1 Heebo,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1.5px solid var(--red);transition:opacity .2s,transform .2s}
 .back svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -378,25 +406,90 @@ $('#tocList').innerHTML=`<div class="ch open" style="--c:var(--red)"><button ari
 TOC.map(c=>`<div class="ch" style="--c:${c.c}"><button aria-expanded="false"><b>${esc(c.ch)}</b><span>${esc(c.t)}</span><i>${c.p}</i></button><ul><li><a href="#p${c.p}" data-go="${c.p}"><span>תוכן הפרק</span><i>${c.p}</i></a></li>${c.items.map(([n,t])=>typeof t==='number'?`<li><a href="#p${t}" data-go="${t}"><span>${esc(n)}</span><i>${t}</i></a></li>`:`<li><a class="ext" href="${esc(t)}" target="_blank" rel="noopener"><span>${esc(n)}</span></a></li>`).join('')}</ul></div>`).join('');
 $('#tocList').addEventListener('click',e=>{const b=e.target.closest('.ch>button');if(b){const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));return}
   const a=e.target.closest('a[data-go]');if(a){e.preventDefault();closeAll();jump(+a.dataset.go);flash(+a.dataset.go)}});
-// search
-let IDX=null,loading=null;
-const NM={'ס':'ט','ע':'ט','ש':'ט','ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ','ו':'','י':''};
-const nf=s=>s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[־–—-]/g,' ').replace(/["'״׳]/g,'');
-const nOcr=s=>nf(s).replace(/[סעשךםןףץוי]/g,c=>NM[c]).replace(/\s+/g,' ');
-function loadIdx(){if(loading)return loading;loading=fetch('search.json').then(r=>r.json()).then(d=>{IDX=d.map(([p,t,o])=>({p,t,tn:nf(t),on:nOcr(o)}));$('#sinfo').textContent='חיפוש מלא בכל 345 העמודים';if($('#q').value)run()}).catch(()=>{$('#sinfo').textContent='לא ניתן לטעון את אינדקס החיפוש'});return loading}
-function snippet(t,terms){const tn=nf(t);let i=-1;for(const w of terms){i=tn.indexOf(w);if(i>=0)break}
-  const s=Math.max(0,i-60),e=Math.min(t.length,(i<0?0:i)+120);let sn=(s>0?'…':'')+t.slice(s,e).replace(/\s+/g,' ')+(e<t.length?'…':'');
-  let h=esc(sn);for(const w of terms){if(w.length<2)continue;const re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');h=h.replace(re,m=>'<mark>'+m+'</mark>')}return h}
-function chapterOf(p){let r='';for(const c of TOC)if(p>=c.p)r=(c.ch?c.ch+' · ':'')+c.t;for(const c of TOC)for(const[n,t]of c.items)if(typeof t==='number'&&t<=p)r=n;return r}
-let tmr;function run(){clearTimeout(tmr);tmr=setTimeout(()=>{const q=$('#q').value.trim();const box=$('#res');if(!IDX||q.length<2){box.innerHTML='';return}
-  const terms=nf(q).split(/\s+/).filter(Boolean),oterms=terms.map(nOcr);
-  const hits=[];for(const r of IDX){let sc=0,ok=true;for(let k=0;k<terms.length;k++){const a=r.tn.split(terms[k]).length-1;const b=a?0:(r.on.includes(oterms[k])?1:0);if(!a&&!b){ok=false;break}sc+=a*2+b}
-    if(ok){if(r.tn.includes(nf(q)))sc+=6;hits.push([sc,r])}}
-  hits.sort((a,b)=>b[0]-a[0]||a[1].p-b[1].p);
-  $('#sinfo').textContent=hits.length?`נמצאו ${hits.length} עמודים`:'לא נמצאו תוצאות';
-  box.innerHTML=hits.slice(0,80).map(([,r])=>`<a href="#p${r.p}" data-go="${r.p}"><b>עמ' ${r.p}</b><em>${esc(chapterOf(r.p))}</em><p>${snippet(r.t,terms)}</p></a>`).join('')},140)}
+// search – "שאל את האוגדן": free-text questions answered with pages of the binder only (offline, no AI)
+let IDX=null,loading=null,VOC=null,DF=null,AVG=1;
+const STOP=new Set('של את על עם מה מי איך כמה האם או גם יש אין לא אם כי זה זו זאת אני הוא היא הם לגבי מתי איפה היכן צריך צריכה צריכים אפשר מותר כדי עבור אצל בין לפי כל רק עוד כן אחרי לפני תן לתת לי לו לה'.split(' '));
+const SYN=[
+ ['אדרנלין','אפינפרין','epinephrine','adrenaline','אפיפן'],['נוראדרנלין','נוראפינפרין','norepinephrine','noradrenaline'],
+ ['אמיודרון','amiodarone','קורדרון'],['לידוקאין','lidocaine'],['אטרופין','atropine'],['אדנוזין','adenosine'],
+ ['דום','דו"ל','arrest','החייאה','cpr','החיאה'],['rosc','חזרת','דופק'],['vf','פרפור','פרפורחדרים'],['vt','טכיקרדיהחדרית'],['pea','asystole','אסיסטולה'],
+ ['ילד','ילדים','פדיאטרי','פדיאטרית','תינוק','תינוקות','יילוד','ילודים'],['מינון','מנה','מינונים','dose','מנות'],
+ ['אנפילקסיס','אנפילקטית','אלרגית','אלרגיה','anaphylaxis'],['פרכוס','פרכוסים','עוויתות','seizure','אפילפסיה','סטטוס'],
+ ['היפוגליקמיה','סוכר','גלוקוז','דקסטרוז','glucose','dextrose','גלוקוזה'],['כאב','כאבים','אנלגזיה','שיכוך','analgesia'],
+ ['פנטניל','fentanyl'],['קטמין','ketamine','קטלר'],['מידזולם','דורמיקום','midazolam','dormicum'],['אקמול','פרצטמול','paracetamol','acetaminophen'],
+ ['אופטלגין','דיפירון','מטמיזול','dipyrone','metamizole'],['טרמדול','טרמדקס','tramadol'],['נרקן','נלוקסון','naloxone','narcan'],
+ ['ונטולין','סלבוטמול','salbutamol','ventolin','albuterol'],['אירובנט','איפרטרופיום','ipratropium','atrovent'],
+ ['ניטרולינגואל','ניטרו','ניטרוגליצרין','nitro','nitroglycerin','ניטראט'],['אספירין','aspirin','acetylsalicylic'],['הפרין','heparin'],
+ ['הקסקפרון','טרנקסמית','txa','tranexamic','hexakapron'],['מגנזיום','magnesium','mgso4'],['קלציום','סידן','calcium'],['ביקרבונט','bicarbonate','סודה'],
+ ['סולומדרול','מתילפרדניזולון','methylprednisolone','סטרואידים','סטרואיד'],['פוסיד','פורוסמיד','furosemide','lasix'],['זופרן','אונדנסטרון','ondansetron'],
+ ['דרופרידול','droperidol'],['רוקורוניום','rocuronium','רוקורון'],['סוגמדקס','sugammadex'],['אטומידאט','etomidate'],
+ ['ציאניד','ציאנוקיט','הידרוקסוקובלמין','cyanide','cyanokit','hydroxocobalamin'],['תיוסולפט','thiosulfate'],
+ ['כוויה','כוויות','burn','burns'],['טראומה','פצוע','פציעה','trauma','חבלה'],['לידה','יולדת','הריון','הרה','מיילדות'],
+ ['הרעלה','הרעלת','מינון־יתר','overdose'],['זרחנים','אורגנופוספטים','organophosphate'],['היפותרמיה','קור','hypothermia'],['היפרתרמיה','מכתחום','חום','hyperthermia'],
+ ['אינטובציה','טובוס','intubation','rsi','הנשמה'],['lma','סופרגלוטי','איגל','igel','i-gel','מסכתגרון'],['cpap','niv','לחץחיובי'],['קפנוגרפיה','קפנו','etco2','capnography','קפנוגרף'],
+ ['pocus','אולטרסאונד','ultrasound','us','אולטראסאונד'],['fast'],['שוק','הלם','shock'],['ספסיס','ספטי','ספטית','אלח','sepsis','זיהום'],['סטורציה','חמצן','spo2','oxygen','רוויה'],
+ ['ברדיקרדיה','bradycardia','דופקאיטי'],['טכיקרדיה','tachycardia'],['acs','אוטם','stemi','nstemi','לבבי','כלילית','mi'],['שבץ','cva','stroke','מוחי','מוחית'],
+ ['אסתמה','asthma','ברונכוספזם'],['copd','אמפיזמה','ברונכיטיס'],['בצקת','edema'],['קוצר','דיספנאה','dyspnea','מצוקה'],
+ ['io','תוךגרמי','גרמית','intraosseous'],['iv','ורידי','ורידית','וריד','עירוי'],['נוזלים','סליין','הרטמן','fluids'],['קיצוב','pacing','קוצב'],['שוקחשמלי','דפיברילציה','defibrillation','סינכרוני','קרדיוורסיה']
+];
+const nf=s=>s.toLowerCase().replace(/([a-z])\.([a-z])\.?/g,'$1$2').replace(/[֑-ׇ]/g,'').replace(/[״"׳'`]/g,'').replace(/[־–—\-\/\\.,:;()\[\]{}|+*!?<>=%&#@~^…•·]/g,' ');
+const FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+const fin=w=>w.replace(/[ךםןףץ]/g,c=>FIN[c]);
+const toks=s=>nf(s).replace(/(\d)([\u05d0-\u05eaa-z])/g,'$1 $2').replace(/([\u05d0-\u05eaa-z])(\d)/g,'$1 $2').split(/\s+/).filter(w=>w&&(w.length>1||/\d/.test(w))).map(fin);
+const isHe=w=>/[א-ת]/.test(w);
+function canon(w){ // strip Hebrew prefixes / plural endings only when the shorter form is a real word in the binder
+  if(!isHe(w)||!VOC)return w;let c=w;
+  for(let k=1;k<=2&&c.length-1>=3;k++){if(!'ובלמהשכ'.includes(c[0]))break;const s=c.slice(1);if(VOC.has(s)){c=s}else break}
+  if(c.length>=5&&c.endsWith('ימ')&&VOC.has(c.slice(0,-2)))c=c.slice(0,-2);
+  else if(c.length>=5&&c.endsWith('ות')){const s=c.slice(0,-2)+'ה';if(VOC.has(s))c=s;else if(VOC.has(c.slice(0,-2)))c=c.slice(0,-2)}
+  return c}
+let SYNMAP=null;
+function lev1(a,b,max){if(Math.abs(a.length-b.length)>max)return false;const m=a.length,n=b.length;let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];let best=i;for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(cur[j]<best)best=cur[j]}if(best>max)return false;prev=cur}return prev[n]<=max}
+function loadIdx(){if(loading)return loading;loading=fetch('ask.json').then(r=>r.json()).then(d=>{
+  const raw=d.map(([p,ti,ch,t])=>({p,ti,ch,t,rt:toks(t),rti:toks(ti)}));
+  VOC=new Set();for(const r of raw){for(const w of r.rt)VOC.add(w);for(const w of r.rti)VOC.add(w)}
+  DF=new Map();let tot=0;
+  IDX=raw.map(r=>{const tf=new Map(),tt=new Set();for(const w of r.rt){const c=canon(w);tf.set(c,(tf.get(c)||0)+1);if(c!==w)tf.set(w,(tf.get(w)||0)+1)}
+    for(const w of r.rti){tt.add(canon(w));tt.add(w)}
+    for(const k of new Set([...tf.keys(),...tt]))DF.set(k,(DF.get(k)||0)+1);tot+=r.rt.length;return {...r,tf,tt,len:r.rt.length}});
+  AVG=tot/IDX.length;
+  SYNMAP=new Map();for(const g of SYN){const cs=g.map(w=>canon(fin(nf(w).replace(/\s+/g,''))));for(const c of cs)SYNMAP.set(c,cs)}
+  $('#sinfo').textContent='שאלו בחופשיות – התשובות מתוך האוגדן בלבד';if($('#q').value)run()}).catch(()=>{$('#sinfo').textContent='לא ניתן לטעון את האינדקס'});return loading}
+function expand(q){ // query term -> [[term,weight],...]
+  const c=canon(q),out=new Map([[c,1],[q,1]]);
+  const syn=SYNMAP.get(c)||SYNMAP.get(q);if(syn)for(const s of syn)if(!out.has(s))out.set(s,.9);
+  if(!DF.has(c)&&c.length>=4){const max=c.length>=8?2:1;let n=0;for(const v of VOC){if(v[0]!==c[0]&&max===1)continue;if(lev1(c,v,max)){out.set(canon(v),.6);if(++n>6)break}}}
+  return [...out]}
+function bm25(r,term){const f=r.tf.get(term)||0,df=DF.get(term)||0;if(!df)return 0;const idf=Math.log(1+(IDX.length-df+.5)/(df+.5));
+  let s=f?idf*(f*2.2)/(f+1.2*(1-.75+.75*r.len/AVG)):0;if(r.tt.has(term))s+=idf*2.5;return s}
+function snippet(r,terms){const lines=r.t.split('\n').filter(l=>l.trim().length>2);let best=0,bi=0;
+  for(let i=0;i<lines.length;i++){const set=new Set(toks(lines[i]+' '+(lines[i+1]||'')).map(canon));let s=0;for(const t of terms)if(set.has(t))s++;if(s>best){best=s;bi=i}}
+  let sn=lines.slice(bi,bi+2).join(' · ').replace(/\s+/g,' ');if(sn.length>190)sn=sn.slice(0,190)+'…';
+  return esc(sn).replace(/[א-תA-Za-z0-9]+/g,w=>terms.has(canon(fin(nf(w))))||terms.has(fin(nf(w)))?'<mark>'+w+'</mark>':w)}
+let tmr;function run(){clearTimeout(tmr);tmr=setTimeout(()=>{const q=$('#q').value.trim();const box=$('#res');$('#asx').hidden=!!q;if(!IDX||q.length<2){box.innerHTML='';return}
+  const qt=toks(q).filter(w=>!STOP.has(w));if(!qt.length){box.innerHTML='';return}
+  const ex=qt.map(expand),all=new Set();for(const e of ex)for(const[t]of e)all.add(t);
+  const phrase=fin(nf(q)).replace(/\s+/g,' ').trim();
+  const hits=[];for(const r of IDX){let sc=0,cov=0;for(const e of ex){let m=0;for(const[t,w]of e){const v=bm25(r,t)*w;if(v>m)m=v}if(m>0)cov++;sc+=m}
+    if(!sc)continue;sc*=Math.pow(cov/ex.length,2);if(phrase.length>3&&fin(nf(r.t)).replace(/\s+/g,' ').includes(phrase))sc*=2.5;hits.push([sc,r])}
+  hits.sort((a,b)=>b[0]-a[0]);const top=hits.length?hits[0][0]:0;const shown=hits.filter(h=>h[0]>=top*.25).slice(0,12);
+  $('#sinfo').textContent=shown.length?'העמודים המתאימים ביותר לשאלה – התשובה המלאה בעמוד עצמו':'לא נמצא באוגדן מידע מתאים לשאלה';
+  box.innerHTML=shown.map(([,r],i)=>`<a href="#p${r.p}" data-go="${r.p}"${i<3?' class="rtop"':''}><span class="rt">${esc(r.ti||'')}</span><b>עמ' ${r.p}</b><em>${esc(r.ch||'')}</em><p>${snippet(r,all)}</p></a>`).join('')},160)}
 $('#q').addEventListener('input',run);
 $('#res').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();if(innerWidth<900)closeAll();jump(+a.dataset.go);flash(+a.dataset.go)}});
+$('#asx').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;run()}});
+
+// voice search (Web Speech API, where the browser offers it; Hebrew)
+(function(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const mic=$('#mic');if(!SR||!mic)return;mic.hidden=false;let rec=null;
+ mic.onclick=()=>{if(rec){rec.stop();return}
+  try{rec=new SR()}catch(e){$('#sinfo').textContent='החיפוש הקולי אינו זמין בדפדפן הזה';return}
+  rec.lang='he-IL';rec.interimResults=true;rec.maxAlternatives=1;
+  rec.onstart=()=>{mic.classList.add('rec');$('#sinfo').textContent='מקשיב… דברו עכשיו'};
+  rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;$('#q').value=t.trim();run()};
+  rec.onerror=e=>{$('#sinfo').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'אין הרשאה למיקרופון – אפשר לאשר בהגדרות הדפדפן, או להשתמש במיקרופון של המקלדת':e.error==='network'?'החיפוש הקולי דורש חיבור לרשת':'לא נקלט דיבור – נסו שוב'};
+  rec.onend=()=>{mic.classList.remove('rec');rec=null};
+  try{rec.start()}catch(e){rec=null}}})();
 // media viewer (videos, audio, calculator open inside the book)
 function ytEmbed(u){const v=u.match(/[?&]v=([\w-]+)/),l=u.match(/[?&]list=([\w-]+)/);return v?`https://www.youtube-nocookie.com/embed/${v[1]}?autoplay=1&rel=0`:l?`https://www.youtube-nocookie.com/embed/videoseries?list=${l[1]}&rel=0`:null}
 function openMedia(kind,url,label){const B=$('#mvB');B.className='mvb';$('#mvT').textContent=label||'';$('#mvO').href=url;
@@ -417,10 +510,16 @@ $('#bNew').onclick=openNew;$('#nwX').onclick=()=>$('#mNew').classList.remove('on
 $('#nwPage').onclick=()=>{$('#mNew').classList.remove('on');$('#snew').scrollIntoView({inline:'center',block:'start'})};
 $('#mNew').addEventListener('click',e=>{if(e.target.id==='mNew'){$('#mNew').classList.remove('on');return}const a=e.target.closest('a[data-go]');if(a){e.preventDefault();$('#mNew').classList.remove('on');jump(+a.dataset.go);flash(+a.dataset.go)}});
 // floating contents button
-const fab=$('#fab');fab.onclick=()=>openDr('#dToc');$('#back').onclick=()=>{if(zoom.classList.contains('on'))closeZoom();goBack()};
+const fab=$('#fab'),fm=$('#fm');
+function fmShow(on){fm.classList.toggle('on',on);fab.classList.toggle('open',on);fab.setAttribute('aria-expanded',on);if(on){fab.classList.remove('pulse');const n=$('#fbn');if(n)n.classList.remove('on')}}
+fab.onclick=e=>{e.stopPropagation();fmShow(!fm.classList.contains('on'))};
+fm.onclick=e=>{const b=e.target.closest('button');if(!b)return;fmShow(false);const a=b.dataset.a;
+  if(a==='toc')openDr('#dToc');else if(a==='ask')$('#bSearch').onclick();else if(a==='fb'&&window.openFeedback)window.openFeedback()};
+document.addEventListener('click',e=>{if(fm.classList.contains('on')&&!fm.contains(e.target)&&e.target!==fab)fmShow(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')fmShow(false)});$('#back').onclick=()=>{if(zoom.classList.contains('on'))closeZoom();goBack()};
 setTimeout(()=>fab.classList.add('mini'),4000);
 ['touchstart','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>setTimeout(()=>fab.classList.add('mini'),1200),{passive:true,once:true}));
-new MutationObserver(()=>{const h=!!document.querySelector('.dr.on,.modal.on,.mv.on');fab.classList.toggle('hide',h);$('#back').classList.toggle('hide',h)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{const h=!!document.querySelector('.dr.on,.modal.on,.mv.on');fab.classList.toggle('hide',h);if(h)fmShow(false);$('#back').classList.toggle('hide',h)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 // toast
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m.length>30?4200:1600)}
 // download (PDF built in the browser from the live pages)
@@ -471,7 +570,7 @@ const FB_URL='https://script.google.com/macros/s/AKfycby9MyD2mqrgYcPT5x_ILaAc0On
 (function(){
  if(!FB_URL||FB_URL.startsWith('__'))return;
  const fbb=$('#fbb'),fbn=$('#fbn'),m=$('#mFb'),F=$('#fbF'),tx=$('#fbTx'),msg=$('#fbMsg');let opened=0;
- fbb.hidden=false;
+ $('#fmFb').hidden=false;
  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  const used=()=>{const v=(store.get('als-fb-day')||'').split('|');return v[0]===today()?+v[1]||0:0};
  const use=()=>store.set('als-fb-day',today()+'|'+(used()+1));
@@ -480,7 +579,7 @@ const FB_URL='https://script.google.com/macros/s/AKfycby9MyD2mqrgYcPT5x_ILaAc0On
  function open(){fbn.classList.remove('on');F.reset();$('#fbWho').hidden=true;$('#fbClin').hidden=true;$('#fbPg').value=location.hash==='#new'?'':cur;upd();say('');$('#fbGo').disabled=false;opened=Date.now();m.classList.add('on');
   if(used()>=FB_MAX){say('שלחתם היום 3 דיווחים – אפשר לשלוח שוב מחר. תודה!','err');$('#fbGo').disabled=true}}
  const close=()=>m.classList.remove('on');
- fbb.onclick=open;$('#fbX').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
+ fbb.onclick=open;window.openFeedback=open;$('#fbX').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
  tx.oninput=upd;
  F.addEventListener('change',e=>{if(e.target.name==='fbm')$('#fbWho').hidden=e.target.value!=='named';if(e.target.name==='fbt')$('#fbClin').hidden=e.target.value!=='טעות בתוכן קליני'});
  async function post(p){const r=await fetch(FB_URL,{method:'POST',body:JSON.stringify(p)});return r.json()}
@@ -505,7 +604,7 @@ const FB_URL='https://script.google.com/macros/s/AKfycby9MyD2mqrgYcPT5x_ILaAc0On
  const days=(Date.now()-new Date(FB_LAUNCH+'T00:00:00').getTime())/864e5;
  if(FB_LAUNCH&&((days>=0&&days<14)||(days>=14&&new Date().getDay()===0))){if(store.get('als-fb-nudge')!==today())setTimeout(()=>{
    if(document.querySelector('.dr.on,.modal.on,.mv.on,#zoom.on'))return;
-   store.set('als-fb-nudge',today());fbn.classList.add('on');fbb.classList.add('pulse');setTimeout(()=>fbn.classList.remove('on'),12000)},20000)}
+   store.set('als-fb-nudge',today());fbn.classList.add('on');$('#fab').classList.add('pulse');setTimeout(()=>fbn.classList.remove('on'),12000)},20000)}
  fbn.onclick=e=>{if(e.target.id==='fbnX'){fbn.classList.remove('on');return}open()};
  new MutationObserver(()=>{const h=!!document.querySelector('.dr.on,.modal.on,.mv.on');if(fbb.classList.contains('hide')!==h)fbb.classList.toggle('hide',h);if(h&&fbn.classList.contains('on'))fbn.classList.remove('on')}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
