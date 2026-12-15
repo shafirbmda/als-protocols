@@ -341,7 +341,7 @@ function hsHTML(p){
 function decorate(){document.querySelectorAll('.pg').forEach(el=>{const p=el.dataset.p==='new'?'new':+el.dataset.p;el.querySelector('.hl').innerHTML=hsHTML(p)})}
 Promise.all([fetch('links.json').then(r=>r.json()),fetch('media.json').then(r=>r.json())]).then(([l,m])=>{LINKS=l;MEDIA=m;decorate()}).catch(()=>{});
 // navigation
-function setCur(p){cur=p;pgIn.value=p;store.set('als-page',p);if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p)}
+function setCur(p){cur=p;pgIn.value=p;store.set('als-page',p);store.set('als-t',Date.now());if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p)}
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.55){if(e.target.id==='snew'){cur=1;pgIn.value='';pgIn.placeholder='חדש';if(location.hash!=='#new')history.replaceState(null,'','#new')}else setCur(+e.target.id.slice(1))}},{root:flip,threshold:[.55]});
 document.querySelectorAll('.slide').forEach(s=>io.observe(s));
 function go(p,smooth){p=Math.max(1,Math.min(N,p|0));const el=$('#s'+p);if(!el)return;el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start',inline:'center'});setCur(p)}
@@ -529,7 +529,7 @@ function closeMedia(){$('#mv').classList.remove('on');$('#mvB').innerHTML=''}
 $('#mvX').onclick=closeMedia;$('#mv').addEventListener('click',e=>{if(e.target.id==='mv')closeMedia()});
 document.addEventListener('click',e=>{const a=e.target.closest('a.hs.m,a.ext');if(!a)return;const k=a.dataset.kind||(a.classList.contains('ext')?'calc':'');{const t=a.dataset.label||a.textContent.trim();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');if(openMedia(k,a.href,t))e.preventDefault()}},true);
 // offline / install
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.cached){toast(e.data.done?'האוגדן נשמר לשימוש ללא רשת ✓':'שומר לשימוש ללא רשת… '+e.data.cached+'/345')}})}
+if('serviceWorker' in navigator){const T0=Date.now(),hadSW=!!navigator.serviceWorker.controller;let swReg=null;window.swNew=false;navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||window.swNew)return;window.swNew=true;if(Date.now()-T0<8000)location.reload()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(window.swNew){location.reload();return}swReg&&swReg.update().catch(()=>{})});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.cached){toast(e.data.done?'האוגדן נשמר לשימוש ללא רשת ✓':'שומר לשימוש ללא רשת… '+e.data.cached+'/345')}})}
 function cacheAll(){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage('cache-all'))}
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
 // what's new
@@ -587,7 +587,9 @@ $('#dlGo').onclick=async()=>{
   finally{btn.disabled=false}
 };
 // start
-const m0=location.hash.match(/^#p(\d+)$/);const start=m0?+m0[1]:(+store.get('als-page')||1);
+const IDLE=5*60*1000,SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const stale=()=>{const t=+store.get('als-t')||0;return t>0&&Date.now()-t>IDLE};
+const m0=location.hash.match(/^#p(\d+)$/);const start=(m0&&!(SA&&stale()))?+m0[1]:(stale()?1:(+store.get('als-page')||1));
+addEventListener('pagehide',()=>store.set('als-t',Date.now()));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){store.set('als-t',Date.now());return}if(SA&&stale()&&!window.swNew){closeAll();BACK.length=0;showBack();go(1)}store.set('als-t',Date.now())});
 if(store.get('als-mode')==='scroll')document.body.classList.add('scroll');
 requestAnimationFrame(()=>{if(location.hash==='#new')$('#snew').scrollIntoView({inline:'center',block:'start'});else go(start)});
 if(store.get('als-seen')!==VERSION.id)setTimeout(openNew,700);
