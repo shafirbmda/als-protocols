@@ -49,7 +49,7 @@ button,input{font:inherit;color:inherit}
   <button class="ib" id="bZoom" aria-label="הגדלה"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
   <button class="ib" id="bSearch" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button class="ib hide-s" id="bPrev" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-  <label class="pn"><input id="pgIn" inputmode="numeric" aria-label="מספר עמוד"><span>/ 345</span></label>
+  <label class="pn"><input id="pgIn" inputmode="numeric" aria-label="מספר עמוד"><span>/ 346</span></label>
   <button class="ib hide-s" id="bNext" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
   <button class="ib" id="bMode" aria-label="מצב תצוגה"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></button>
   <button class="ib" id="bDl" aria-label="הורדת PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
@@ -62,6 +62,25 @@ button,input{font:inherit;color:inherit}
 .slide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:8px;content-visibility:auto;contain-intrinsic-size:100vw 70vh}
 .pg{position:relative;aspect-ratio:1600/1132;width:min(100%,calc((100dvh - 75px)*1.4134));background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:3px;overflow:hidden}
 .pg img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.pgi{position:absolute;left:0;top:0;width:100%;height:100%}
+body.chart .slide{overflow-y:auto;overflow-x:hidden;place-items:safe center;padding:6px}
+body.chart .pg{width:100%;max-width:none;aspect-ratio:var(--ar,1600/1132)}
+body.chart .pgi{width:calc(100%/var(--cw,1));height:calc(100%/var(--ch,1));left:calc(var(--cx,0)/var(--cw,1)*-100%);top:calc(var(--cy,0)/var(--ch,1)*-100%)}
+#chartBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;gap:6px;background:color-mix(in srgb,var(--bar) 92%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+#chartBar button{border:0;background:transparent;color:var(--fg);font:600 15px/1 inherit;padding:9px 16px;border-radius:999px}
+#chartBar button.on{background:var(--red);color:#fff}
+body.chart #chartBar{display:flex}
+#modeMenu{position:fixed;z-index:30;top:56px;left:8px;background:var(--bar);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:6px;display:none;min-width:190px}
+#modeMenu.on{display:block}
+#modeMenu button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--fg);font:500 16px/1.2 inherit;padding:12px 12px;border-radius:9px;text-align:right}
+#modeMenu button:disabled{opacity:.4}
+#modeMenu button.on{background:color-mix(in srgb,var(--red) 10%,transparent);font-weight:700}
+@media (orientation:landscape){
+ body.chart .slide{overflow-y:hidden;place-items:center}
+ body.chart .pg{width:min(100%,calc((100dvh - 75px)*1.4134));aspect-ratio:1600/1132}
+ body.chart .pgi{width:100%;height:100%;left:0;top:0}
+ body.chart #chartBar{display:none}
+}
 .hs{position:absolute;display:block;border-radius:4px}
 .hs:hover{background:rgba(216,35,42,.12)}
 .hs.m{cursor:pointer}
@@ -77,7 +96,9 @@ button,input{font:inherit;color:inherit}
 </style>
 <main class="view" id="view">
   <div class="flip" id="flip" aria-live="polite"></div>
-  <button class="nav p" id="nP" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <div id="chartBar"><button data-s="c" class="on">תרשים</button><button data-s="p">הערות</button></div>
+<div id="modeMenu" role="menu"><button data-m="flip">עמוד אחר עמוד</button><button data-m="scroll">גלילה רציפה</button><button data-m="chart">תרשים לאורך</button></div>
+<button class="nav p" id="nP" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   <button class="nav n" id="nN" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
 </main>
 
@@ -332,7 +353,7 @@ $('#ver').textContent=VERSION.label;$('#dlV').textContent=VERSION.label+' (עו�
 if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('coarse');
 let LINKS={},MEDIA=[],cur=1;
 const src=p=>p==='new'?'pages/new.webp':'pages/p'+String(p).padStart(3,'0')+'.webp';
-function pageHTML(p){return `<div class="pg" data-p="${p}"><img alt="עמוד ${p}" loading="${p<4?'eager':'lazy'}" decoding="async" src="${src(p)}"><div class="hl"></div></div>`}
+function pageHTML(p){return `<div class="pg" data-p="${p}"><div class="pgi"><img alt="עמוד ${p}" loading="${p<4?'eager':'lazy'}" decoding="async" src="${src(p)}"><div class="hl"></div></div></div>`}
 flip.innerHTML=Array.from({length:N},(_,i)=>`<section class="slide" id="s${i+1}">${pageHTML(i+1)}</section>`+(i===0?`<section class="slide" id="snew">${pageHTML('new')}</section>`:'')).join('');
 function hsHTML(p){
   const L=(LINKS[p]||[]).map(([x,y,w,h,t])=>{const st=`left:${x*100}%;top:${y*100}%;width:${w*100}%;height:${h*100}%`;
@@ -359,8 +380,45 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(zoom.clas
 addEventListener('popstate',()=>{const m=location.hash.match(/^#p(\d+)$/),h=location.hash==='#new'?'new':(m?+m[1]:null);if(h!==null&&BACK[BACK.length-1]===h){BACK.pop();showBack()}});
 addEventListener('hashchange',()=>{if(location.hash==='#new'){$('#snew').scrollIntoView({inline:'center',block:'start'});return}const m=location.hash.match(/^#p(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
 // view mode
-function setMode(m){document.body.classList.toggle('scroll',m==='scroll');store.set('als-mode',m);const p=cur;requestAnimationFrame(()=>go(p))}
-$('#bMode').onclick=()=>{const m=document.body.classList.contains('scroll')?'flip':'scroll';setMode(m);toast(m==='scroll'?'גלילה רציפה':'עמוד אחר עמוד')};
+let CROPS={},chartSide='c';
+fetch('crops.json',{cache:'no-cache'}).then(r=>r.json()).then(c=>{CROPS=c;if(document.body.classList.contains('chart'))applyCrops()}).catch(()=>{});
+const FULL=[0,0,1,1];
+function cropOf(p){const d=CROPS[p];if(!d)return FULL;const r=chartSide==='p'?(d.p||d.c):d.c;return r||FULL}
+function applyCrops(){
+  const on=document.body.classList.contains('chart');
+  document.querySelectorAll('.pg').forEach(el=>{
+    const p=el.dataset.p;
+    if(!on||p==='new'){el.style.removeProperty('--cw');el.style.removeProperty('--ch');el.style.removeProperty('--cx');el.style.removeProperty('--cy');el.style.removeProperty('--ar');return}
+    const [x0,y0,x1,y1]=cropOf(p),cw=x1-x0,ch=y1-y0;
+    el.style.setProperty('--cw',cw);el.style.setProperty('--ch',ch);
+    el.style.setProperty('--cx',x0);el.style.setProperty('--cy',y0);
+    el.style.setProperty('--ar',(cw*1600)/(ch*1132));
+  });
+}
+function setMode(m){
+  document.body.classList.toggle('scroll',m==='scroll');
+  document.body.classList.toggle('chart',m==='chart');
+  store.set('als-mode',m);applyCrops();
+  const p=cur;requestAnimationFrame(()=>go(p));
+}
+const modeMenu=$('#modeMenu');
+function modeNow(){return document.body.classList.contains('chart')?'chart':document.body.classList.contains('scroll')?'scroll':'flip'}
+function openModeMenu(){
+  const port=matchMedia('(orientation:portrait)').matches;
+  modeMenu.querySelectorAll('button').forEach(b=>{
+    b.classList.toggle('on',b.dataset.m===modeNow());
+    if(b.dataset.m==='chart'){b.disabled=!port;b.title=port?'':'זמין כשהטלפון לאורך'}
+  });
+  modeMenu.classList.add('on');
+}
+$('#bMode').onclick=e=>{e.stopPropagation();modeMenu.classList.contains('on')?modeMenu.classList.remove('on'):openModeMenu()};
+modeMenu.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.disabled)return;
+  modeMenu.classList.remove('on');setMode(b.dataset.m);
+  toast(b.dataset.m==='scroll'?'גלילה רציפה':b.dataset.m==='chart'?'תרשים לאורך — הכפתור למטה מציג את ההערות':'עמוד אחר עמוד')});
+document.addEventListener('click',e=>{if(modeMenu.classList.contains('on')&&!e.target.closest('#modeMenu,#bMode'))modeMenu.classList.remove('on')});
+$('#chartBar').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;
+  chartSide=b.dataset.s;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));applyCrops()});
+addEventListener('orientationchange',()=>setTimeout(()=>{const p=cur;go(p)},150));
 // zoom: photo-viewer style — pinch around the fingers, drag to pan, double-tap to zoom in/out, swipe for next page
 const zoom=$('#zoom'),stage=$('#zstage'),zpn=$('#zpn');
 let zp=1,S=1,TX=0,TY=0,FW=0,FH=0,anim=false;
@@ -592,7 +650,7 @@ $('#dlGo').onclick=async()=>{
 const IDLE=5*60*1000,SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const stale=()=>{const t=+store.get('als-t')||0;return t>0&&Date.now()-t>IDLE};
 const m0=location.hash.match(/^#p(\d+)$/);const start=(m0&&!(SA&&stale()))?+m0[1]:(stale()?1:(+store.get('als-page')||1));
 addEventListener('pagehide',()=>store.set('als-t',Date.now()));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){store.set('als-t',Date.now());return}if(SA&&stale()&&!window.swNew){closeAll();BACK.length=0;showBack();go(1)}store.set('als-t',Date.now())});
-if(store.get('als-mode')==='scroll')document.body.classList.add('scroll');
+{const m0=store.get('als-mode');if(m0==='scroll')document.body.classList.add('scroll');if(m0==='chart')document.body.classList.add('chart')};
 requestAnimationFrame(()=>{if(location.hash==='#new')$('#snew').scrollIntoView({inline:'center',block:'start'});else go(start)});
 if(store.get('als-seen')!==NEWKEY)setTimeout(openNew,700);
 if(!store.get('als-hint')&&document.body.classList.contains('coarse')){setTimeout(()=>!$('#mNew').classList.contains('on')&&toast('צביטה או הקשה כפולה להגדלה · סובבו את הטלפון לתצוגה רחבה'),900);store.set('als-hint','1')}
