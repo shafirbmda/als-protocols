@@ -1,9 +1,42 @@
-const VER='als-2027-01-v33';
+const VER='als-2027-01-v35';
 const NPAGES=346;
 const PG=p=>'pages/p'+String(p).padStart(3,'0')+'.webp';
-const SHELL=['./','index.html','links.json','media.json','search.json','ask.json','messages.json','crops.json','version.json','manifest.webmanifest','icon-192.png'];
+const SHELL=['./','index.html','links.json','media.json','search.json','ask.json','messages.json','crops.json','version.json','files.json','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+  const nc=await caches.open(VER);let topUp=false;
+  let nm=null;try{nm=await (await nc.match('files.json')).json()}catch(_){}
+  for(const key of await caches.keys()){
+    if(key===VER)continue;
+    try{
+      const oc=await caches.open(key);
+      let om=null;try{om=await (await oc.match('files.json')).json()}catch(_){}
+      if(nm&&om){
+        let kept=0;
+        for(const u in nm){
+          if(om[u]!==nm[u])continue;
+          if(await nc.match(u))continue;
+          const r=await oc.match(u);
+          if(r){await nc.put(u,r.clone());kept++}
+        }
+        console.log('[sw] kept',kept,'files from',key);
+        if(kept>=50)topUp=true;
+      }
+    }catch(err){console.log('[sw] migrate failed',err)}
+    await caches.delete(key);
+  }
+  await self.clients.claim();
+  if(topUp&&nm){                       // the device had a saved copy: fetch only what changed
+    let got=0,bad=0;
+    for(const u in nm){
+      if(await nc.match(u))continue;
+      try{await nc.add(new Request(u,{cache:'no-cache'}));got++}catch(_){bad++}
+    }
+    console.log('[sw] topped up',got,'failed',bad);
+    (await self.clients.matchAll()).forEach(cl=>cl.postMessage({type:'migrated',added:got,failed:bad}));
+  }
+})())});
+
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url); if(e.request.method!=='GET'||u.origin!==location.origin)return;
   const fresh=()=>fetch(u.href,{cache:'no-cache'});
