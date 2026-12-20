@@ -70,6 +70,8 @@ body.chart .pgi{width:calc(100%/var(--cw,1));height:calc(100%/var(--ch,1));left:
 #chartBar button{border:0;background:transparent;color:var(--fg);font:600 15px/1 inherit;padding:9px 16px;border-radius:999px}
 #chartBar button.on{background:var(--red);color:#fff}
 #fab,#chartBar,.back{transition:opacity .18s ease}
+#upd{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px/1 inherit;padding:11px 18px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#upd[hidden]{display:none}
 body.hideui #fab,body.hideui #chartBar,body.hideui .back{opacity:0;pointer-events:none}
 body.chart #chartBar{display:flex}
 #modeMenu{position:fixed;z-index:30;top:56px;left:8px;background:var(--bar);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:6px;display:none;min-width:190px}
@@ -98,7 +100,8 @@ body.chart #chartBar{display:flex}
 </style>
 <main class="view" id="view">
   <div class="flip" id="flip" aria-live="polite"></div>
-  <div id="chartBar"><button data-s="c" class="on">תרשים</button><button data-s="p">הערות</button></div>
+  <button id="upd" hidden onclick="location.reload()">עודכן — הקש לרענון</button>
+<div id="chartBar"><button data-s="c" class="on">תרשים</button><button data-s="p">הערות</button></div>
 <div id="modeMenu" role="menu"><button data-m="flip">עמוד אחר עמוד</button><button data-m="scroll">גלילה רציפה</button><button data-m="chart">תרשים לאורך</button></div>
 <button class="nav p" id="nP" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   <button class="nav n" id="nN" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -607,7 +610,7 @@ function closeMedia(){$('#mv').classList.remove('on');$('#mvB').innerHTML=''}
 $('#mvX').onclick=closeMedia;$('#mv').addEventListener('click',e=>{if(e.target.id==='mv')closeMedia()});
 document.addEventListener('click',e=>{const a=e.target.closest('a.hs.m,a.ext');if(!a)return;const k=a.dataset.kind||(a.classList.contains('ext')?'calc':'');{const t=a.dataset.label||a.textContent.trim();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');if(openMedia(k,a.href,t))e.preventDefault()}},true);
 // offline / install
-if('serviceWorker' in navigator){const T0=Date.now(),hadSW=!!navigator.serviceWorker.controller;let swReg=null;window.swNew=false;navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||window.swNew)return;window.swNew=true;if(Date.now()-T0<8000)location.reload()});document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(window.swNew){location.reload();return}swReg&&swReg.update().catch(()=>{})});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.cached){toast(e.data.done?'האוגדן נשמר לשימוש ללא רשת ✓':'שומר לשימוש ללא רשת… '+e.data.cached+'/345')}})}
+if('serviceWorker' in navigator){const T0=Date.now(),hadSW=!!navigator.serviceWorker.controller;let swReg=null;window.swNew=false;navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadSW||window.swNew)return;window.swNew=true;if(Date.now()-T0<8000||document.visibilityState!=='visible'){location.reload();return}const u=document.getElementById('upd');if(u)u.hidden=false});document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(window.swNew){location.reload();return}swReg&&swReg.update().catch(()=>{})});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.cached){toast(e.data.done?'האוגדן נשמר לשימוש ללא רשת ✓':'שומר לשימוש ללא רשת… '+e.data.cached+'/345')}})}
 function cacheAll(){navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage('cache-all'))}
 let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
 // what's new
