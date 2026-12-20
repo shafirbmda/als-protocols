@@ -67,16 +67,16 @@ body.chart .slide{overflow-y:auto;overflow-x:hidden;place-items:safe center;padd
 body.chart .pg{width:100%;max-width:none;aspect-ratio:var(--ar,1600/1132)}
 body.chart .pgi{width:calc(100%/var(--cw,1));height:calc(100%/var(--ch,1));left:calc(var(--cx,0)/var(--cw,1)*-100%);top:calc(var(--cy,0)/var(--ch,1)*-100%)}
 #chartBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;gap:6px;background:color-mix(in srgb,var(--bar) 92%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-#chartBar button{border:0;background:transparent;color:var(--fg);font:600 15px/1 inherit;padding:9px 16px;border-radius:999px}
+#chartBar button{border:0;background:transparent;color:var(--fg);font-weight:600;font-size:15px;line-height:1;padding:9px 16px;border-radius:999px}
 #chartBar button.on{background:var(--red);color:#fff}
 #fab,#chartBar,.back{transition:opacity .18s ease}
-#upd{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px/1 inherit;padding:11px 18px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+#upd{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:40;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;line-height:1;padding:11px 18px;box-shadow:0 3px 12px rgba(0,0,0,.25)}
 #upd[hidden]{display:none}
 body.hideui #fab,body.hideui #chartBar,body.hideui .back{opacity:0;pointer-events:none}
 body.chart #chartBar{display:flex}
 #modeMenu{position:fixed;z-index:30;top:56px;left:8px;background:var(--bar);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:6px;display:none;min-width:190px}
 #modeMenu.on{display:block}
-#modeMenu button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--fg);font:500 16px/1.2 inherit;padding:12px 12px;border-radius:9px;text-align:right}
+#modeMenu button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--fg);font-weight:500;font-size:16px;line-height:1.2;padding:12px 12px;border-radius:9px;text-align:right}
 #modeMenu button:disabled{opacity:.4}
 #modeMenu button.on{background:color-mix(in srgb,var(--red) 10%,transparent);font-weight:700}
 @media (orientation:landscape){
@@ -194,32 +194,60 @@ body.chart #chartBar{display:flex}
   <div class="card">
     <h3 id="dlT">הורדת האוגדן כקובץ PDF</h3>
     <div>הקובץ ייבנה מתוך הגרסה המקוונת: <b id="dlV"></b>, כולל הקישורים והסרטונים.</div>
-    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}.vhd{font:700 13px/1.4 inherit;color:var(--mut);padding:10px 14px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}.vhd{align-self:flex-end;display:flex;align-items:center;height:38px;padding:0 16px;border-radius:19px;background:#16181c;color:#fff;font-weight:800;font-size:13.5px;line-height:1;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .vrow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
 .vrow.cur{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .vtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.vnum{font:800 17px/1 inherit}
-.vst{font:700 12px/1 inherit;padding:5px 9px;border-radius:999px}
+.vnum{font-weight:800;font-size:17px;line-height:1}
+.vst{font-weight:700;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px}
 .vst.ok{background:#e6f4ea;color:#1a7f37}.vst.old{background:#eceef1;color:#5c6370}
 .vdt{font-size:13px;color:var(--mut)}
 .vsum{font-size:14px;line-height:1.5;margin-bottom:6px}
 .vit{font-size:14px;line-height:1.5;margin:4px 0 0;padding-right:14px;position:relative}
 .vit::before{content:"";position:absolute;right:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red)}
 .vit b{font-weight:700}
-.vpg{display:inline-block;margin:4px 4px 0 0;font:700 13px/1 inherit;color:#374c7a;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:3px 2px}
-#vChip{font:700 12px/1 inherit;color:var(--mut);white-space:nowrap;align-self:center;padding:0 6px}
+.vpg{display:inline-block;margin:4px 4px 0 0;font-weight:700;font-size:13px;line-height:1;color:#374c7a;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:3px 2px}
+#vChip{font-weight:700;font-size:12px;line-height:1;color:var(--mut);white-space:nowrap;align-self:center;padding:0 6px}
 @media (max-width:899px){#vChip{display:none}}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#pickWrap{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px}
+#pickTxt{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font-weight:400;font-size:15px;background:var(--bg);color:var(--ink)}
+#pickTree{max-height:260px;overflow:auto;margin-top:10px}
+.ch{border-bottom:1px solid var(--line)}
+.ch:last-child{border-bottom:0}
+.chh{display:flex;align-items:center;gap:9px;padding:9px 4px;cursor:pointer}
+.chh b{flex:1;font-weight:700;font-size:15px;line-height:1.3}
+.chh .cnt{font-size:12px;color:var(--mut)}
+.chh .tw{width:22px;text-align:center;color:var(--mut);font-size:13px}
+.chi{display:none;padding:0 26px 8px 4px}
+.ch.open .chi{display:block}
+.chi label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:14px;line-height:1.35;cursor:pointer}
+#pickTree input[type=checkbox]{width:19px;height:19px;accent-color:var(--red);flex:0 0 auto;margin-top:1px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;margin-top:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.chk:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}
+#pvWrap{margin-top:12px;display:none}
+#pvWrap.on{display:block}
+#pvImg{width:100%;border:1px solid var(--line);border-radius:8px;display:block}
+.prow{display:flex;gap:8px}
 .offst{font-size:14px;line-height:1.5;margin:8px 0 4px;color:var(--mut,#667)}.offst.ok{color:#1a7f37;font-weight:600}.offst.warn{color:#9a6700;font-weight:600}.offst.bad{color:#b42318;font-weight:600}</style>
     <div class="opts" id="dlOpts">
       <label><input type="radio" name="rng" value="all" checked> כל האוגדן (346 עמודים)</label>
       <label><input type="radio" name="rng" value="cur"> העמוד הנוכחי (עמ' <b id="dlCur">1</b>)</label>
       <label><input type="radio" name="rng" value="new"> עמוד "מה חדש" בלבד</label>
       <label><input type="radio" name="rng" value="range"> עמודים מ־<input type="number" id="dlFrom" min="1" aria-label="מעמוד" max="346" value="1" inputmode="numeric"> עד <input type="number" id="dlTo" min="1" aria-label="עד עמוד" max="346" value="346" inputmode="numeric"></label>
+      <label><input type="radio" name="rng" value="pick"> בחירה מרשימת הפרקים</label>
     </div>
+    <div id="pickWrap" hidden>
+      <div class="prow"><input type="text" id="pickTxt" placeholder="או הקלידו עמודים, למשל 32, 78, 137-139" aria-label="עמודים להדפסה"></div>
+      <div id="pickTree"></div>
+      <div class="pmsg" id="pickN">לא נבחרו עמודים</div>
+    </div>
+    <label class="chk"><input type="checkbox" id="dlChart"> תרשים בלבד, בלי ההערות שבצד</label>
     <div class="warn">הגרסה המעודכנת ביותר היא תמיד הגרסה המקוונת. קובץ שהורדת לא מתעדכן — בדקו באופן קבוע שאתם עובדים לפי הגרסה העדכנית.</div>
     <div class="prog" id="prog"><i></i></div><div class="pmsg" id="pmsg"></div>
-    <div class="row"><button class="tg" id="dlGo">הורד PDF</button><button class="tg sec" id="dlX">ביטול</button></div>
+    <div id="pvWrap"><div class="pmsg">תצוגה מקדימה של העמוד הראשון שייכלל:</div><img id="pvImg" alt="תצוגה מקדימה"></div>
+    <div class="row"><button class="tg" id="dlGo">הורד PDF</button><button class="tg sec" id="dlPv">תצוגה מקדימה</button><button class="tg sec" id="dlX">ביטול</button></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 6px">
     <div class="vdt" id="dlVer" style="margin-bottom:10px"></div>
     <div style="font-weight:700">שימוש ללא רשת</div><div class="pmsg">שומר את כל העמודים במכשיר (כ־48MB), כך שהאוגדן ייפתח גם בלי קליטה. עדכונים יגיעו אוטומטית כשיש רשת.</div><div class="offst" id="offSt" role="status" aria-live="polite">בודק…</div><div class="prog" id="offProg" hidden><i></i></div><div class="row"><button class="tg sec" id="offBtn">שמור במכשיר</button><button class="tg sec" id="instBtn" hidden>התקן כאפליקציה</button></div>
@@ -237,7 +265,6 @@ body.chart #chartBar{display:flex}
 .mvb audio{width:100%;display:block;background:#fff;padding:18px}
 </style>
 <div class="mv" id="mv" role="dialog" aria-modal="true"><div class="mvh"><b id="mvT"></b><a id="mvO" target="_blank" rel="noopener">פתח בחלון חדש ↗</a><button id="mvX" aria-label="סגור">✕ סגור</button></div><div class="mvb" id="mvB"></div></div>
-<div class="modal" id="mVer" role="dialog" aria-modal="true" aria-labelledby="mVerT"><div class="sheet"><button class="x" id="verX" aria-label="סגירה">×</button><h3 id="mVerT">גרסאות האוגדן</h3><div id="verBody"></div></div></div>
 <div class="modal" id="mNew" role="dialog" aria-modal="true" aria-labelledby="nwT"><div class="card">
   <h3 id="nwT">מה חדש בגרסת ינואר 2027?</h3><div class="pmsg" style="margin-top:0">לעומת גרסת אפריל 2024 · <span id="newSub"></span></div>
   <div class="nw">
@@ -353,7 +380,6 @@ body.chart #chartBar{display:flex}
  <button role="menuitem" data-a="toc"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>תוכן עניינים</button>
  <button role="menuitem" data-a="ask"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>שאל את האוגדן</button>
  <button role="menuitem" data-a="msg" id="fmMsg" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>הודעות<i class="mc" id="msgN"></i></button>
- <button role="menuitem" data-a="ver" id="fmVer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 12h14M5 17h14"/></svg>גרסאות האוגדן</button>
  <button role="menuitem" data-a="fb" id="fmFb" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>משוב</button>
 </div>
 <style>
@@ -455,7 +481,8 @@ function verRender(){
   const chip=$('#vChip');if(chip)chip.textContent='גרסה '+cur.v;
   const sub=$('#newSub');if(sub)sub.textContent='גרסה '+cur.v+' · פורסמה '+heDate(cur.published);
   const dl=$('#dlVer');if(dl)dl.textContent=line;
-  $('#verBody').innerHTML=VERD.versions.map(v=>{
+  const vb=$('#verBody');if(!vb)return;
+  vb.innerHTML=VERD.versions.map(v=>{
     const ok=v.status==='approved';
     return '<div class="vrow'+(ok?' cur':'')+'">'
       +'<div class="vtop"><span class="vnum">גרסה '+v.v+'</span>'
@@ -467,8 +494,8 @@ function verRender(){
       +'</div>'}).join('');
 }
 fetch('version.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{VERD=j;verRender()}).catch(()=>{});
-$('#verX').onclick=()=>$('#mVer').classList.remove('on');
-$('#verBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
+$('#verX')&&($('#verX').onclick=()=>$('#mVer').classList.remove('on'));
+$('#verBody')&&$('#verBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
   closeAll();jump(+b.dataset.go)});
 const OVL='.modal,.dr,.mv,#modeMenu,#zoom,#fm';
 let inertQ=0;
@@ -677,7 +704,7 @@ const fab=$('#fab'),fm=$('#fm');
 function fmShow(on){fm.classList.toggle('on',on);fab.classList.toggle('open',on);fab.setAttribute('aria-expanded',on);if(on){fab.classList.remove('pulse');const n=$('#fbn');if(n)n.classList.remove('on')}}
 fab.onclick=e=>{e.stopPropagation();fmShow(!fm.classList.contains('on'))};
 fm.onclick=e=>{const b=e.target.closest('button');if(!b)return;fmShow(false);const a=b.dataset.a;
-  if(a==='toc')openDr('#dToc');else if(a==='ask')$('#bSearch').onclick();else if(a==='fb'&&window.openFeedback)window.openFeedback();else if(a==='msg')openMsgs();else if(a==='ver'){$('#mVer').classList.add('on')}};
+  if(a==='toc')openDr('#dToc');else if(a==='ask')$('#bSearch').onclick();else if(a==='fb'&&window.openFeedback)window.openFeedback();else if(a==='msg')openMsgs()};
 document.addEventListener('click',e=>{if(fm.classList.contains('on')&&!fm.contains(e.target)&&e.target!==fab)fmShow(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')fmShow(false)});$('#back').onclick=()=>{if(zoom.classList.contains('on'))closeZoom();goBack()};
 setTimeout(()=>fab.classList.add('mini'),4000);
@@ -723,29 +750,161 @@ $('#bDl')&&$('#bDl').addEventListener('click',()=>setTimeout(offAsk,80));
 $('#dlX').onclick=()=>$('#mDl').classList.remove('on');
 $('#mDl').addEventListener('click',e=>{if(e.target.id==='mDl')$('#mDl').classList.remove('on')});
 function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+
+// ---- print selection ----
+function chRange(ci){const c=TOC[ci],nx=TOC[ci+1];return [c.p,nx?nx.p-1:N]}
+function buildTree(){
+  const box=$('#pickTree');if(!box||box.dataset.ok)return;box.dataset.ok='1';
+  TOC.forEach((c,ci)=>{
+    const [from,to]=chRange(ci);
+    const d=document.createElement('div');d.className='ch';
+    const ttl=(c.ch?c.ch+' · ':'')+c.t;
+    d.innerHTML='<div class="chh"><span class="tw">\u25b8</span><input type="checkbox" class="chAll" data-from="'+from+'" data-to="'+to+'" aria-label="'+ttl+'"><b>'+ttl+'</b><span class="cnt">'+(to-from+1)+' עמ\'</span></div><div class="chi"></div>';
+    const inner=d.querySelector('.chi');
+    (c.items||[]).forEach(([t,p],i)=>{
+      const nx=c.items[i+1];const pto=nx?nx[1]-1:to;
+      inner.insertAdjacentHTML('beforeend','<label><input type="checkbox" class="chOne" data-from="'+p+'" data-to="'+pto+'"><span>'+t+' <span class="cnt">'+(p===pto?('עמ\' '+p):('עמ\' '+p+'\u2013'+pto))+'</span></span></label>');
+    });
+    box.appendChild(d);
+  });
+  box.addEventListener('click',e=>{
+    const h=e.target.closest('.chh');
+    if(h&&!e.target.matches('input')){const w=h.parentElement;w.classList.toggle('open');h.querySelector('.tw').textContent=w.classList.contains('open')?'\u25be':'\u25b8';return}
+  });
+  box.addEventListener('change',e=>{
+    const i=e.target;
+    if(i.classList.contains('chAll'))i.closest('.ch').querySelectorAll('.chOne').forEach(o=>o.checked=i.checked);
+    if(i.classList.contains('chOne')){const w=i.closest('.ch');const all=[...w.querySelectorAll('.chOne')];
+      const a=w.querySelector('.chAll');a.checked=all.every(o=>o.checked);a.indeterminate=!a.checked&&all.some(o=>o.checked)}
+    pickCount();
+  });
+  $('#pickTxt').addEventListener('input',pickCount);
+}
+function parsePages(txt){
+  const out=new Set();
+  (txt||'').split(/[,\u060c;\s]+/).filter(Boolean).forEach(tok=>{
+    const m=/^(\d+)\s*[-\u2013]\s*(\d+)$/.exec(tok);
+    if(m){let a=+m[1],b=+m[2];if(b<a)[a,b]=[b,a];for(let p=Math.max(1,a);p<=Math.min(N,b);p++)out.add(p)}
+    else if(/^\d+$/.test(tok)){const p=+tok;if(p>=1&&p<=N)out.add(p)}
+  });
+  return out;
+}
+function pickSet(){
+  const out=new Set();
+  document.querySelectorAll('#pickTree .chOne:checked,#pickTree .chAll:checked').forEach(i=>{
+    for(let p=+i.dataset.from;p<=+i.dataset.to;p++)out.add(p)});
+  parsePages($('#pickTxt').value).forEach(p=>out.add(p));
+  return out;
+}
+function pickCount(){
+  const n=pickSet().size;
+  $('#pickN').textContent=n?('נבחרו '+n+' עמודים'):'לא נבחרו עמודים';
+}
+function dlList(){
+  const mode=document.querySelector('input[name=rng]:checked').value;
+  if(mode==='new')return ['new'];
+  if(mode==='cur')return [cur];
+  if(mode==='range'){let a=Math.max(1,Math.min(N,+$('#dlFrom').value||1)),b=Math.max(1,Math.min(N,+$('#dlTo').value||N));
+    if(b<a)[a,b]=[b,a];const l=[];for(let p=a;p<=b;p++)l.push(p);return l}
+  if(mode==='pick')return [...pickSet()].sort((x,y)=>x-y);
+  const l=[];for(let p=1;p<=N;p++){l.push(p);if(p===1)l.push('new')}return l;
+}
+document.querySelectorAll('input[name=rng]').forEach(r=>r.addEventListener('change',()=>{
+  const pick=document.querySelector('input[name=rng]:checked').value==='pick';
+  $('#pickWrap').hidden=!pick;if(pick)buildTree();
+  $('#pvWrap').classList.remove('on');
+}));
+
+// ---- A4 page rendering with the controlled-document bands ----
+const A4W=841.89,A4H=595.28,HDR=30,FTR=16;
+function dlBands(k,n,chartOnly,bp){
+  const cv=document.createElement('canvas');cv.width=1684;cv.height=Math.round((HDR+FTR)*2);
+  const g=cv.getContext('2d');const S=2;
+  const cur=(VERD&&VERD.versions.find(v=>v.v===VERD.current))||null;
+  const vtxt=cur?('גרסה '+cur.v+' · '+(cur.status==='approved'?'מאושרת':'הוחלפה')):'';
+  g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
+  // header band
+  g.fillStyle=chartOnly?'#d8232a':'#f3f5f7';g.fillRect(0,0,cv.width,HDR*S);
+  g.fillStyle=chartOnly?'#fff':'#231f20';g.direction='rtl';g.textBaseline='middle';
+  g.font='700 '+(13*S)+'px Heebo,system-ui,sans-serif';g.textAlign='right';
+  g.fillText('מגן דוד אדום · אגף הרפואה — אוגדן מקצועי לעבודת צוות ALS · '+vtxt,cv.width-14*S,HDR*S/2);
+  g.font='400 '+(11.5*S)+'px Heebo,system-ui,sans-serif';g.textAlign='left';
+  g.fillText(chartOnly?'תרשים בלבד — ההערות והמינונים אינם כלולים':'יש לוודא התאמה לגרסה המקוונת העדכנית',14*S,HDR*S/2);
+  // footer band
+  const fy=HDR*S+(FTR*S)/2;
+  g.fillStyle='#5c6370';g.font='400 '+(10.5*S)+'px Heebo,system-ui,sans-serif';
+  g.textAlign='right';g.fillText('הודפס '+new Date().toLocaleDateString('he-IL'),cv.width-14*S,fy);
+  g.textAlign='center';g.fillText((bp&&bp!=='new'?'עמ\' '+bp+' באוגדן · ':bp==='new'?'מה חדש · ':'')+'גיליון '+k+' מתוך '+n,cv.width/2,fy);
+  g.textAlign='left';g.fillText('הגרסה המחייבת היא המקוונת',14*S,fy);
+  return cv;
+}
+async function dlRender(p,chartOnly,canvas){
+  const img=new Image();img.src=src(p);await img.decode();
+  const c=(chartOnly&&CROPS&&CROPS[p])?CROPS[p].c:[0,0,1,1];
+  const iw=img.naturalWidth,ih=img.naturalHeight;
+  const sx=c[0]*iw,sy=c[1]*ih,sw=(c[2]-c[0])*iw,sh=(c[3]-c[1])*ih;
+  const availW=A4W-2*22,availH=A4H-HDR-FTR-10;
+  const sc=Math.min(availW/sw,availH/sh);
+  const dw=sw*sc,dh=sh*sc;
+  const g=canvas.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);
+  const R=canvas.width/A4W;
+  g.drawImage(img,sx,sy,sw,sh,(A4W-dw)/2*R,(HDR+5+(availH-dh)/2)*R,dw*R,dh*R);
+  return {dw,dh,ox:(A4W-dw)/2,oy:HDR+5+(availH-dh)/2};
+}
+$('#dlPv').onclick=async()=>{
+  const list=dlList();if(!list.length){toast('לא נבחרו עמודים');return}
+  const chartOnly=$('#dlChart').checked;const p=list[0];
+  const cv=document.createElement('canvas');cv.width=1684;cv.height=1191;
+  await dlRender(p==='new'?'new':p,chartOnly,cv);
+  const b=dlBands(1,list.length,chartOnly,p);const g=cv.getContext('2d');
+  g.drawImage(b,0,0,b.width,HDR*2,0,0,cv.width,HDR*2);
+  g.drawImage(b,0,HDR*2,b.width,FTR*2,0,cv.height-FTR*2,cv.width,FTR*2);
+  $('#pvImg').src=cv.toDataURL('image/jpeg',.85);$('#pvWrap').classList.add('on');
+};
+
 $('#dlGo').onclick=async()=>{
-  const btn=$('#dlGo'),msg=$('#pmsg'),bar=$('#prog');btn.disabled=true;bar.style.display='block';
+  const btn=$('#dlGo'),msg=$('#pmsg'),bar=$('#prog');
+  const list=dlList();
+  if(!list.length){toast('לא נבחרו עמודים');return}
+  const chartOnly=$('#dlChart').checked;
+  btn.disabled=true;bar.style.display='block';
   try{
     if(!window.jspdf){msg.textContent='טוען רכיב PDF…';await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')}
-    const {jsPDF}=window.jspdf;const W=630.96,H=446.88;const doc=new jsPDF({orientation:'landscape',unit:'pt',format:[W,H],compress:true});
-    const mode=document.querySelector('input[name=rng]:checked').value;let a0=1,a1=N;
-    if(mode==='cur'){a0=a1=cur}else if(mode==='range'){a0=Math.max(1,Math.min(N,+$('#dlFrom').value||1));a1=Math.max(1,Math.min(N,+$('#dlTo').value||N));if(a1<a0)[a0,a1]=[a1,a0]}
-    const list=[];if(mode==='new'){list.push('new')}else{for(let p=a0;p<=a1;p++){list.push(p);if(p===1&&mode==='all')list.push('new')}}const pos=new Map(list.map((p,i)=>[p,i+1]));const idx=p=>pos.get(p);
-    const cv=document.createElement('canvas');cv.width=1600;cv.height=1132;const cx=cv.getContext('2d');
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:'landscape',unit:'pt',format:'a4',compress:true});
+    const pos=new Map(list.map((p,i)=>[p,i+1]));const idx=p=>pos.get(p);
+    const cv=document.createElement('canvas');cv.width=1684;cv.height=1191;
     for(const p of list){
-      const img=new Image();img.src=src(p);await img.decode();cx.drawImage(img,0,0,1600,1132);
-      if(p!==list[0])doc.addPage([W,H],'landscape');doc.addImage(cv.toDataURL('image/jpeg',.8),'JPEG',0,0,W,H,undefined,'FAST');
-      for(const[x,y,w,h,t]of(LINKS[p]||[])){if(typeof t==='number'){if(pos.has(t))doc.link(x*W,y*H,w*W,h*H,{pageNumber:idx(t)})}else if(/^https:/.test(t))doc.link(x*W,y*H,w*W,h*H,{url:t})}
-      for(const m of MEDIA.filter(m=>m[0]===p))doc.link(m[1]*W,m[2]*H,m[3]*W,m[4]*H,{url:m[6]});
+      const g=dlRender(p,chartOnly,cv);const geo=await g;
+      const b=dlBands(idx(p),list.length,chartOnly,p);
+      const gg=cv.getContext('2d');
+      gg.drawImage(b,0,0,b.width,HDR*2,0,0,cv.width,HDR*2);
+      gg.drawImage(b,0,HDR*2,b.width,FTR*2,0,cv.height-FTR*2,cv.width,FTR*2);
+      if(p!==list[0])doc.addPage('a4','landscape');
+      doc.addImage(cv.toDataURL('image/jpeg',.82),'JPEG',0,0,A4W,A4H,undefined,'FAST');
+      if(!chartOnly){
+        const{dw,dh,ox,oy}=geo;
+        for(const[x,y,w,h,t]of(LINKS[p]||[])){
+          if(typeof t==='number'){if(pos.has(t))doc.link(ox+x*dw,oy+y*dh,w*dw,h*dh,{pageNumber:idx(t)})}
+          else if(/^https:/.test(t))doc.link(ox+x*dw,oy+y*dh,w*dw,h*dh,{url:t})}
+        for(const m of MEDIA.filter(m=>m[0]===p))doc.link(ox+m[1]*dw,oy+m[2]*dh,m[3]*dw,m[4]*dh,{url:m[6]});
+      }
       {const k=idx(p),n=list.length;if(k%5===0||k===n){bar.firstChild.style.width=(k/n*100)+'%';msg.textContent=`בונה עמוד ${k} מתוך ${n}…`;await new Promise(r=>setTimeout(r))}}
     }
-    doc.setProperties({title:'אוגדן מקצועי לעבודת צוות ALS – '+VERSION.label,author:'מגן דוד אדום – אגף רפואה'});
-    const blob=doc.output('blob');msg.textContent='הקובץ מוכן ('+Math.round(blob.size/1048576)+' MB)';
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`אוגדן ALS ${VERSION.id}${mode==='new'?' - מה חדש':a0===1&&a1===N?'':a0===a1?' - עמוד '+a0:' - עמודים '+a0+'-'+a1} - עודכן ${VERSION.date.replaceAll('.','-')}.pdf`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+    const vc=(VERD&&VERD.versions.find(v=>v.v===VERD.current));
+    doc.setProperties({title:'אוגדן מקצועי לעבודת צוות ALS – '+VERSION.label+(vc?' – גרסה '+vc.v:''),author:'מגן דוד אדום – אגף רפואה'});
+    const blob=doc.output('blob');msg.textContent='הקובץ מוכן ('+Math.max(1,Math.round(blob.size/1048576))+' MB)';
+    const mode=document.querySelector('input[name=rng]:checked').value;
+    const nm=mode==='new'?' - מה חדש':mode==='all'?'':mode==='cur'?' - עמוד '+list[0]:' - '+list.length+' עמודים';
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=`אוגדן ALS ${VERSION.id}${nm}${chartOnly?' - תרשימים בלבד':''}${vc?' - גרסה '+vc.v:''}.pdf`;
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
     msg.textContent='ההורדה החלה. זכרו: הגרסה המקוונת היא המעודכנת ביותר.';
-  }catch(e){msg.textContent='ההורדה נכשלה. נסו שוב.'}
+  }catch(e){msg.textContent='ההורדה נכשלה. נסו שוב.';console.error(e)}
   finally{btn.disabled=false}
 };
+
 // start
 const IDLE=5*60*1000,SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const stale=()=>{const t=+store.get('als-t')||0;return t>0&&Date.now()-t>IDLE};
 const m0=location.hash.match(/^#p(\d+)$/);const start=(m0&&!(SA&&stale()))?+m0[1]:(stale()?1:(+store.get('als-page')||1));
