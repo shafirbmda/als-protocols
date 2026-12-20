@@ -43,16 +43,16 @@ button,input{font:inherit;color:inherit}
 @media(max-width:600px){.brand small,.hide-s,.brand span{display:none}.brand{margin-inline-end:auto}.ib{width:40px}.top{gap:0;padding:0 4px}.pn input{width:46px}.pn span{font-size:12px}}
 </style>
 <header class="top">
-  <button class="ib" id="bToc" aria-label="תוכן עניינים"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <button class="ib" id="bToc" aria-label="תוכן עניינים" title="תוכן עניינים"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <div class="brand"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 72H12Z M50 94 12 28h76Z" fill="none" stroke="#d8232a" stroke-width="9" stroke-linejoin="round"/></svg><span>אוגדן ALS <small id="ver"></small></span></div>
-  <button class="ib" id="bNew" aria-label="מה חדש"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></button>
-  <button class="ib" id="bZoom" aria-label="הגדלה"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
-  <button class="ib" id="bSearch" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button class="ib" id="bNew" aria-label="מה חדש — עדכוני הגרסה" title="מה חדש"><svg viewBox="0 0 24 24"><path d="M4 10h3l9-5v14l-9-5H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/><path d="M7.2 15l1.1 4.3h2.2L9.4 15"/><path d="M19 9.6a3.6 3.6 0 0 1 0 4.8"/></svg></button>
+  <button class="ib" id="bZoom" aria-label="הגדלה" title="הגדלה"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
+  <button class="ib" id="bSearch" aria-label="חיפוש" title="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button class="ib hide-s" id="bPrev" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   <label class="pn"><input id="pgIn" inputmode="numeric" aria-label="מספר עמוד"><span>/ 346</span></label>
   <button class="ib hide-s" id="bNext" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-  <button class="ib" id="bMode" aria-label="מצב תצוגה"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></button>
-  <button class="ib" id="bDl" aria-label="הורדת PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+  <button class="ib" id="bMode" aria-label="מצב תצוגה" title="מצב תצוגה"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></button>
+  <button class="ib" id="bDl" aria-label="הורדת PDF" title="הורדת PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
 </header>
 
 <style>
@@ -63,12 +63,14 @@ button,input{font:inherit;color:inherit}
 .pg{position:relative;aspect-ratio:1600/1132;width:min(100%,calc((100dvh - 75px)*1.4134));background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18);border-radius:3px;overflow:hidden}
 .pg img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 .pgi{position:absolute;left:0;top:0;width:100%;height:100%}
-body.chart .slide{overflow-y:auto;overflow-x:hidden;place-items:safe center;padding:6px}
+body.chart .slide{overflow-y:auto;overflow-x:hidden;place-items:safe center;padding:6px;padding-bottom:var(--botclear,86px)}
 body.chart .pg{width:100%;max-width:none;aspect-ratio:var(--ar,1600/1132)}
 body.chart .pgi{width:calc(100%/var(--cw,1));height:calc(100%/var(--ch,1));left:calc(var(--cx,0)/var(--cw,1)*-100%);top:calc(var(--cy,0)/var(--ch,1)*-100%)}
 #chartBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;gap:6px;background:color-mix(in srgb,var(--bar) 92%,transparent);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 #chartBar button{border:0;background:transparent;color:var(--fg);font:600 15px/1 inherit;padding:9px 16px;border-radius:999px}
 #chartBar button.on{background:var(--red);color:#fff}
+#fab,#chartBar,.back{transition:opacity .18s ease}
+body.hideui #fab,body.hideui #chartBar,body.hideui .back{opacity:0;pointer-events:none}
 body.chart #chartBar{display:flex}
 #modeMenu{position:fixed;z-index:30;top:56px;left:8px;background:var(--bar);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:6px;display:none;min-width:190px}
 #modeMenu.on{display:block}
@@ -187,7 +189,7 @@ body.chart #chartBar{display:flex}
   <div class="card">
     <h3 id="dlT">הורדת האוגדן כקובץ PDF</h3>
     <div>הקובץ ייבנה מתוך הגרסה המקוונת: <b id="dlV"></b>, כולל הקישורים והסרטונים.</div>
-    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}</style>
+    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}.offst{font-size:14px;line-height:1.5;margin:8px 0 4px;color:var(--mut,#667)}.offst.ok{color:#1a7f37;font-weight:600}.offst.warn{color:#9a6700;font-weight:600}.offst.bad{color:#b42318;font-weight:600}</style>
     <div class="opts" id="dlOpts">
       <label><input type="radio" name="rng" value="all" checked> כל האוגדן (346 עמודים)</label>
       <label><input type="radio" name="rng" value="cur"> העמוד הנוכחי (עמ' <b id="dlCur">1</b>)</label>
@@ -198,8 +200,7 @@ body.chart #chartBar{display:flex}
     <div class="prog" id="prog"><i></i></div><div class="pmsg" id="pmsg"></div>
     <div class="row"><button class="tg" id="dlGo">הורד PDF</button><button class="tg sec" id="dlX">ביטול</button></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 6px">
-    <div style="font-weight:700">שימוש ללא רשת</div><div class="pmsg">שומר את כל העמודים במכשיר (כ־25MB), כך שהאוגדן ייפתח גם בלי קליטה. עדכונים יגיעו אוטומטית כשיש רשת.</div>
-    <div class="row"><button class="tg sec" id="offBtn">שמור במכשיר</button><button class="tg sec" id="instBtn" hidden>התקן כאפליקציה</button></div>
+    <div style="font-weight:700">שימוש ללא רשת</div><div class="pmsg">שומר את כל העמודים במכשיר (כ־48MB), כך שהאוגדן ייפתח גם בלי קליטה. עדכונים יגיעו אוטומטית כשיש רשת.</div><div class="offst" id="offSt" role="status" aria-live="polite">בודק…</div><div class="prog" id="offProg" hidden><i></i></div><div class="row"><button class="tg sec" id="offBtn">שמור במכשיר</button><button class="tg sec" id="instBtn" hidden>התקן כאפליקציה</button></div>
   </div>
 </div>
 <style>
@@ -375,8 +376,8 @@ function goBack(){const t=BACK.pop();if(t===undefined)return;if(t==='new')$('#sn
 function flash(p){const pg=$('#s'+p+' .pg');if(!pg)return;pg.classList.remove('flash');void pg.offsetWidth;pg.classList.add('flash')}
 flip.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();jump(+a.dataset.go);}});
 $('#bPrev').onclick=$('#nP').onclick=()=>go(cur-1,true);$('#bNext').onclick=$('#nN').onclick=()=>go(cur+1,true);
-pgIn.addEventListener('change',()=>go(+pgIn.value));pgIn.addEventListener('focus',()=>pgIn.select());
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(zoom.classList.contains('on')){if(e.key==='ArrowLeft')zPage(1);if(e.key==='ArrowRight')zPage(-1);if(e.key==='Escape')closeZoom();if(e.key==='+'||e.key==='=')zoomAt(S*1.4,innerWidth/2,innerHeight/2,true);if(e.key==='-')zoomAt(S/1.4,innerWidth/2,innerHeight/2,true);return}if(e.key==='ArrowLeft')go(cur+1,true);if(e.key==='ArrowRight')go(cur-1,true);if(e.key==='Escape')closeAll()});
+pgIn.addEventListener('change',()=>go(+pgIn.value));pgIn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();go(+pgIn.value);pgIn.blur()}});pgIn.form&&pgIn.form.addEventListener('submit',e=>e.preventDefault());pgIn.addEventListener('focus',()=>pgIn.select());
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(zoom.classList.contains('on')){if(e.key==='ArrowLeft')zPage(1);if(e.key==='ArrowRight')zPage(-1);if(e.key==='Escape')closeZoom();if(e.key==='+'||e.key==='=')zoomAt(S*1.4,innerWidth/2,innerHeight/2,true);if(e.key==='-')zoomAt(S/1.4,innerWidth/2,innerHeight/2,true);return}if(e.key==='ArrowLeft')go(cur+1,true);if(e.key==='ArrowRight')go(cur-1,true);if(e.key==='PageDown')go(cur+1,true);if(e.key==='PageUp')go(cur-1,true);if(e.key==='Home'){e.preventDefault();go(1,true)}if(e.key==='End'){e.preventDefault();go(N,true)}if(e.key==='/'){e.preventDefault();$('#bSearch').click()}if(e.key==='Escape')closeAll()});
 addEventListener('popstate',()=>{const m=location.hash.match(/^#p(\d+)$/),h=location.hash==='#new'?'new':(m?+m[1]:null);if(h!==null&&BACK[BACK.length-1]===h){BACK.pop();showBack()}});
 addEventListener('hashchange',()=>{if(location.hash==='#new'){$('#snew').scrollIntoView({inline:'center',block:'start'});return}const m=location.hash.match(/^#p(\d+)$/);if(m&&+m[1]!==cur)go(+m[1])});
 // view mode
@@ -419,6 +420,23 @@ document.addEventListener('click',e=>{if(modeMenu.classList.contains('on')&&!e.t
 $('#chartBar').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;
   chartSide=b.dataset.s;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));applyCrops()});
 addEventListener('orientationchange',()=>setTimeout(()=>{const p=cur;go(p)},150));
+function botClear(){
+  let top=innerHeight;
+  for(const el of [$('#fab'),$('#chartBar'),$('#back')]){
+    if(!el||el.hidden)continue;const cs=getComputedStyle(el);
+    if(cs.display==='none'||cs.visibility==='hidden'||el.classList.contains('gone'))continue;
+    const b=el.getBoundingClientRect();if(b.height)top=Math.min(top,b.top);
+  }
+  document.documentElement.style.setProperty('--botclear',Math.max(76,Math.round(innerHeight-top)+10)+'px');
+}
+addEventListener('resize',botClear);addEventListener('orientationchange',()=>setTimeout(botClear,200));
+new MutationObserver(botClear).observe($('#back'),{attributes:true,attributeFilter:['class']});
+setTimeout(botClear,600);
+let uiT=null;
+function uiBusy(){if(!document.body.classList.contains('hideui'))document.body.classList.add('hideui');
+  clearTimeout(uiT);uiT=setTimeout(()=>document.body.classList.remove('hideui'),1100)}
+['scroll','touchmove','wheel'].forEach(ev=>addEventListener(ev,uiBusy,{passive:true,capture:true}));
+['touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{clearTimeout(uiT);document.body.classList.remove('hideui')},{passive:true,capture:true}));
 // zoom: photo-viewer style — pinch around the fingers, drag to pan, double-tap to zoom in/out, swipe for next page
 const zoom=$('#zoom'),stage=$('#zstage'),zpn=$('#zpn');
 let zp=1,S=1,TX=0,TY=0,FW=0,FH=0,anim=false;
@@ -613,13 +631,38 @@ let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 // download (PDF built in the browser from the live pages)
 let DL=null;
 $('#bDl').onclick=()=>{$('#dlCur').textContent=cur;$('#dlFrom').value=cur;$('#dlTo').value=Math.min(N,cur+2);$('#mDl').classList.add('on');$('#pmsg').textContent='';$('#prog').style.display='none'};
-$('#offBtn').onclick=()=>{cacheAll();toast('מתחיל לשמור…')};
+const offSt=$('#offSt'),offProg=$('#offProg'),offBtn=$('#offBtn');
+let offTotal=346,offBusy=false;
+function offSet(txt,cls){offSt.textContent=txt;offSt.className='offst'+(cls?' '+cls:'')}
+function offBar(d,t){offProg.hidden=false;offProg.firstElementChild.style.width=Math.round(d/t*100)+'%'}
+function offAsk(){
+  if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offSet('השמירה במכשיר אינה זמינה בדפדפן הזה.','bad');offBtn.disabled=true;return}
+  offSet('בודק…');navigator.serviceWorker.controller.postMessage('cache-status')}
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{
+  const m=e.data;if(!m||!m.type)return;
+  if(m.type==='status'){
+    offTotal=m.total;
+    if(m.cached>=m.total){offSet(navigator.onLine?'האוגדן שמור במלואו במכשיר ויעבוד גם בלי רשת.':'האוגדן שמור במלואו במכשיר. אין כרגע חיבור, אז לא ניתן לבדוק אם יצאה גרסה חדשה.','ok');
+      offProg.hidden=true;offBtn.textContent='שמור מחדש'}
+    else if(m.cached===0){offSet('האוגדן עדיין לא נשמר במכשיר.');offProg.hidden=true;offBtn.textContent='שמור במכשיר'}
+    else{offSet('שמור חלקית: '+m.cached+' מתוך '+m.total+' עמודים.','warn');offBar(m.cached,m.total);offBtn.textContent='השלם שמירה'}
+    offBtn.disabled=false}
+  if(m.type==='cache'){
+    offBar(m.done,m.total);
+    if(!m.finished){offSet('שומר… '+m.done+' מתוך '+m.total+' עמודים.');offBtn.disabled=true;offBusy=true}
+    else{offBusy=false;offBtn.disabled=false;offBtn.textContent=m.failed?'נסה שוב':'שמור מחדש';
+      if(m.failed){offSet('השמירה לא הושלמה: '+m.failed+' עמודים לא נשמרו. אפשר לנסות שוב.','bad')}
+      else{offSet('האוגדן שמור במלואו במכשיר ויעבוד גם בלי רשת.','ok');toast('האוגדן נשמר במכשיר')}}}
+});
+offBtn.onclick=()=>{if(offBusy)return;offSet('שומר…');offProg.hidden=false;offBar(0,offTotal);cacheAll()};
+addEventListener('online',()=>{if(!offBusy)offAsk()});addEventListener('offline',()=>{if(!offBusy)offAsk()});
 $('#instBtn').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall=null}};
 addEventListener('beforeinstallprompt',()=>{$('#instBtn').hidden=false});
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const INSTALLED=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 if(IOS&&!INSTALLED){$('#instBtn').hidden=false;$('#instBtn').onclick=()=>{$('#mDl').classList.remove('on');$('#iosInApp').hidden=!/FBAN|FBAV|Instagram|Line\/|WhatsApp|LinkedInApp|GSA\//.test(navigator.userAgent);$('#mIos').classList.add('on')}}
 $('#iosX').onclick=()=>$('#mIos').classList.remove('on');$('#mIos').addEventListener('click',e=>{if(e.target.id==='mIos')$('#mIos').classList.remove('on')});
+$('#bDl')&&$('#bDl').addEventListener('click',()=>setTimeout(offAsk,80));
 $('#dlX').onclick=()=>$('#mDl').classList.remove('on');
 $('#mDl').addEventListener('click',e=>{if(e.target.id==='mDl')$('#mDl').classList.remove('on')});
 function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
@@ -650,7 +693,7 @@ $('#dlGo').onclick=async()=>{
 const IDLE=5*60*1000,SA=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const stale=()=>{const t=+store.get('als-t')||0;return t>0&&Date.now()-t>IDLE};
 const m0=location.hash.match(/^#p(\d+)$/);const start=(m0&&!(SA&&stale()))?+m0[1]:(stale()?1:(+store.get('als-page')||1));
 addEventListener('pagehide',()=>store.set('als-t',Date.now()));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){store.set('als-t',Date.now());return}if(SA&&stale()&&!window.swNew){closeAll();BACK.length=0;showBack();go(1)}store.set('als-t',Date.now())});
-{const m0=store.get('als-mode');if(m0==='scroll')document.body.classList.add('scroll');if(m0==='chart')document.body.classList.add('chart')};
+{let m0=store.get('als-mode');if(!m0&&matchMedia('(pointer:coarse)').matches&&matchMedia('(orientation:portrait)').matches&&innerWidth<820&&!store.get('als-charthint')){const hint=()=>{if(document.querySelector('.modal.on,.mv.on,.dr.on')){setTimeout(hint,1500);return}store.set('als-charthint','1');toast('בטלפון אפשר להציג את התרשים לבדו במסך מלא — כפתור התצוגה בסרגל העליון.')};setTimeout(hint,2600)}if(m0==='scroll')document.body.classList.add('scroll');if(m0==='chart')document.body.classList.add('chart')};
 requestAnimationFrame(()=>{if(location.hash==='#new')$('#snew').scrollIntoView({inline:'center',block:'start'});else go(start)});
 if(store.get('als-seen')!==NEWKEY)setTimeout(openNew,700);
 if(!store.get('als-hint')&&document.body.classList.contains('coarse')){setTimeout(()=>!$('#mNew').classList.contains('on')&&toast('צביטה או הקשה כפולה להגדלה · סובבו את הטלפון לתצוגה רחבה'),900);store.set('als-hint','1')}
