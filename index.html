@@ -43,16 +43,16 @@ button,input{font:inherit;color:inherit}
 @media(max-width:600px){.brand small,.hide-s,.brand span{display:none}.brand{margin-inline-end:auto}.ib{width:40px}.top{gap:0;padding:0 4px}.pn input{width:46px}.pn span{font-size:12px}}
 </style>
 <header class="top">
-  <button class="ib" id="bToc" aria-label="תוכן עניינים" title="תוכן עניינים"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <button class="ib" id="bToc" aria-label="תוכן עניינים" title="תוכן עניינים"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <div class="brand"><svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 72H12Z M50 94 12 28h76Z" fill="none" stroke="#d8232a" stroke-width="9" stroke-linejoin="round"/></svg><span>אוגדן ALS <small id="ver"></small></span></div>
-  <button class="ib" id="bNew" aria-label="מה חדש — עדכוני הגרסה" title="מה חדש"><svg viewBox="0 0 24 24"><path d="M4 10h3l9-5v14l-9-5H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/><path d="M7.2 15l1.1 4.3h2.2L9.4 15"/><path d="M19 9.6a3.6 3.6 0 0 1 0 4.8"/></svg></button>
-  <button class="ib" id="bZoom" aria-label="הגדלה" title="הגדלה"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
-  <button class="ib" id="bSearch" aria-label="חיפוש" title="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
-  <button class="ib hide-s" id="bPrev" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="ib" id="bNew" aria-label="מה חדש — עדכוני הגרסה" title="מה חדש"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 10h3l9-5v14l-9-5H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/><path d="M7.2 15l1.1 4.3h2.2L9.4 15"/><path d="M19 9.6a3.6 3.6 0 0 1 0 4.8"/></svg></button>
+  <button class="ib" id="bZoom" aria-label="הגדלה" title="הגדלה"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
+  <button class="ib" id="bSearch" aria-label="חיפוש" title="חיפוש"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button class="ib hide-s" id="bPrev" aria-label="עמוד קודם"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
   <label class="pn"><input id="pgIn" inputmode="numeric" aria-label="מספר עמוד"><span>/ 346</span></label>
-  <button class="ib hide-s" id="bNext" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
-  <button class="ib" id="bMode" aria-label="מצב תצוגה" title="מצב תצוגה"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></button>
-  <button class="ib" id="bDl" aria-label="הורדת PDF" title="הורדת PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+  <button class="ib hide-s" id="bNext" aria-label="עמוד הבא"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+  <button class="ib" id="bMode" aria-label="מצב תצוגה" title="מצב תצוגה" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></button>
+  <button class="ib" id="bDl" aria-label="הורדת PDF" title="הורדת PDF"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
 </header>
 
 <style>
@@ -98,13 +98,15 @@ body.chart #chartBar{display:flex}
 .nav.p{right:6px}.nav.n{left:6px}
 .scroll .nav,.coarse .nav{display:none}
 </style>
+<h1 class="sr">אוגדן פרוטוקולים ALS – מגן דוד אדום, ינואר 2027</h1>
+<div class="sr" id="liveP" aria-live="polite" aria-atomic="true"></div>
 <main class="view" id="view">
-  <div class="flip" id="flip" aria-live="polite"></div>
+  <div class="flip" id="flip"></div>
   <button id="upd" hidden onclick="location.reload()">עודכן — הקש לרענון</button>
 <div id="chartBar"><button data-s="c" class="on">תרשים</button><button data-s="p">הערות</button></div>
 <div id="modeMenu" role="menu"><button data-m="flip">עמוד אחר עמוד</button><button data-m="scroll">גלילה רציפה</button><button data-m="chart">תרשים לאורך</button></div>
-<button class="nav p" id="nP" aria-label="עמוד קודם"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
-  <button class="nav n" id="nN" aria-label="עמוד הבא"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<button class="nav p" id="nP" aria-label="עמוד קודם"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="nav n" id="nN" aria-label="עמוד הבא"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
 </main>
 
 <style>
@@ -164,12 +166,12 @@ body.chart #chartBar{display:flex}
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="dr" id="dToc" aria-label="תוכן עניינים">
-  <div class="dh"><h2>תוכן עניינים</h2><button class="ib" data-close aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dh"><h2>תוכן עניינים</h2><button class="ib" data-close aria-label="סגור"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db" id="tocList"></div>
 </aside>
 <aside class="dr" id="dSearch" aria-label="שאל את האוגדן">
-  <div class="dh"><h2>שאל את האוגדן</h2><button class="ib" data-close aria-label="סגור"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="sbox"><div class="qrow"><input id="q" type="search" placeholder="שאלו שאלה, למשל: מינון אדרנלין באנפילקסיס בילדים" autocomplete="off" enterkeyhint="search"><button type="button" class="mic" id="mic" hidden aria-label="חיפוש קולי" title="חיפוש קולי"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button></div><div class="sinfo" id="sinfo">טוען את האינדקס…</div></div>
+  <div class="dh"><h2>שאל את האוגדן</h2><button class="ib" data-close aria-label="סגור"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sbox"><div class="qrow"><input id="q" type="search" aria-label="שאלה לחיפוש באוגדן" placeholder="שאלו שאלה, למשל: מינון אדרנלין באנפילקסיס בילדים" autocomplete="off" enterkeyhint="search"><button type="button" class="mic" id="mic" hidden aria-label="חיפוש קולי" title="חיפוש קולי"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></button></div><div class="sinfo" id="sinfo">טוען את האינדקס…</div></div>
   <div class="asx" id="asx"><div>דוגמאות:</div><button type="button">מינון אדרנלין באנפילקסיס בילדים</button><button type="button">טיפול בפרכוסים</button><button type="button">אמיודרון ב־VF</button><button type="button">כוויות ילדים לאן לפנות</button><button type="button">קטמין לשיכוך כאב</button><button type="button">היפוגליקמיה תינוק</button></div>
   <div class="db res" id="res"></div>
   <div class="asn">התוצאות מגיעות רק מתוך האוגדן. פתחו את העמוד לקריאת ההנחיה המלאה.</div>
@@ -192,12 +194,13 @@ body.chart #chartBar{display:flex}
   <div class="card">
     <h3 id="dlT">הורדת האוגדן כקובץ PDF</h3>
     <div>הקובץ ייבנה מתוך הגרסה המקוונת: <b id="dlV"></b>, כולל הקישורים והסרטונים.</div>
-    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}.offst{font-size:14px;line-height:1.5;margin:8px 0 4px;color:var(--mut,#667)}.offst.ok{color:#1a7f37;font-weight:600}.offst.warn{color:#9a6700;font-weight:600}.offst.bad{color:#b42318;font-weight:600}</style>
+    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.offst{font-size:14px;line-height:1.5;margin:8px 0 4px;color:var(--mut,#667)}.offst.ok{color:#1a7f37;font-weight:600}.offst.warn{color:#9a6700;font-weight:600}.offst.bad{color:#b42318;font-weight:600}</style>
     <div class="opts" id="dlOpts">
       <label><input type="radio" name="rng" value="all" checked> כל האוגדן (346 עמודים)</label>
       <label><input type="radio" name="rng" value="cur"> העמוד הנוכחי (עמ' <b id="dlCur">1</b>)</label>
       <label><input type="radio" name="rng" value="new"> עמוד "מה חדש" בלבד</label>
-      <label><input type="radio" name="rng" value="range"> עמודים מ־<input type="number" id="dlFrom" min="1" max="346" value="1" inputmode="numeric"> עד <input type="number" id="dlTo" min="1" max="346" value="346" inputmode="numeric"></label>
+      <label><input type="radio" name="rng" value="range"> עמודים מ־<input type="number" id="dlFrom" min="1" aria-label="מעמוד" max="346" value="1" inputmode="numeric"> עד <input type="number" id="dlTo" min="1" aria-label="עד עמוד" max="346" value="346" inputmode="numeric"></label>
     </div>
     <div class="warn">הגרסה המעודכנת ביותר היא תמיד הגרסה המקוונת. קובץ שהורדת לא מתעדכן — בדקו באופן קבוע שאתם עובדים לפי הגרסה העדכנית.</div>
     <div class="prog" id="prog"><i></i></div><div class="pmsg" id="pmsg"></div>
@@ -284,14 +287,14 @@ body.chart #chartBar{display:flex}
       <label><input type="radio" name="fbt" value="תקלה טכנית">תקלה טכנית</label>
       <label><input type="radio" name="fbt" value="אחר">אחר</label></div></div>
     <div class="warn" id="fbClin" hidden style="margin:0"><b>זה לא ערוץ להתייעצות רפואית.</b><br>כאן מדווחים על טעות בכתוב באוגדן (מינון, נוסח, מספור וכד׳), כדי שנתקן אותה. הדיווח מועבר במייל לצוות העורך, אבל אין עליו מענה בזמן אמת. בכל שאלה לגבי טיפול במטופל פעלו לפי הנוהל הרגיל – פנייה אל המוקד הרפואי.</div>
-    <div><div class="lbl"><label for="fbPg">עמוד באוגדן</label></div><input type="number" id="fbPg" min="1" max="346" inputmode="numeric"></div>
+    <div><div class="lbl"><label for="fbPg">עמוד באוגדן</label></div><input type="number" id="fbPg" min="1" aria-label="מספר עמוד בדיווח" max="346" inputmode="numeric"></div>
     <div><div class="lbl"><label for="fbTx">תיאור</label></div><textarea id="fbTx" maxlength="1000" placeholder="מה מצאתם, איפה בעמוד, ומה צריך להיות לדעתכם?"></textarea><div class="cnt" id="fbCnt">0 תווים מתוך 1000 (לפחות 20)</div></div>
     <div><div class="lbl">פרטי השולח</div><div class="chips">
       <label><input type="radio" name="fbm" value="anon" checked>אנונימי</label>
       <label><input type="radio" name="fbm" value="named">עם שם</label></div></div>
     <div class="who" id="fbWho" hidden>
-      <input type="text" id="fbNm" maxlength="80" placeholder="שם" autocomplete="name">
-      <input type="text" id="fbCt" maxlength="120" placeholder="טלפון או מייל, אם תרצו שנחזור אליכם" autocomplete="email">
+      <input type="text" id="fbNm" maxlength="80" aria-label="שם" placeholder="שם" autocomplete="name">
+      <input type="text" id="fbCt" maxlength="120" aria-label="טלפון או מייל" placeholder="טלפון או מייל, אם תרצו שנחזור אליכם" autocomplete="email">
     </div>
     <input class="fbhp" type="text" id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="pmsg" id="fbPriv" style="margin:0">בדיווח אנונימי לא נשלח שום פרט מזהה. מצורפים רק גרסת האוגדן, מספר העמוד וסוג המכשיר (נייד/מחשב). אפשר לשלוח עד 3 דיווחים ביום.</div>
@@ -327,12 +330,12 @@ body.chart #chartBar{display:flex}
 .fm button[hidden]{display:none}
 @media(hover:hover){.fab.mini:hover{padding:0 18px 0 16px;gap:10px}.fab.mini:hover span{max-width:140px;opacity:1}}
 </style>
-<button class="fab" id="fab" aria-label="תפריט" aria-expanded="false" aria-controls="fm"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תפריט</span><i class="dot" aria-hidden="true"></i></button>
+<button class="fab" id="fab" aria-label="תפריט" aria-expanded="false" aria-controls="fm"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תפריט</span><i class="dot" aria-hidden="true"></i></button>
 <div class="fm" id="fm" role="menu">
- <button role="menuitem" data-a="toc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>תוכן עניינים</button>
- <button role="menuitem" data-a="ask"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>שאל את האוגדן</button>
- <button role="menuitem" data-a="msg" id="fmMsg" hidden><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>הודעות<i class="mc" id="msgN"></i></button>
- <button role="menuitem" data-a="fb" id="fmFb" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>משוב</button>
+ <button role="menuitem" data-a="toc"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>תוכן עניינים</button>
+ <button role="menuitem" data-a="ask"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>שאל את האוגדן</button>
+ <button role="menuitem" data-a="msg" id="fmMsg" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>הודעות<i class="mc" id="msgN"></i></button>
+ <button role="menuitem" data-a="fb" id="fmFb" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>משוב</button>
 </div>
 <style>
 .back{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);z-index:45;height:44px;padding:0 16px 0 12px;border:0;border-radius:22px;background:var(--bar);color:var(--ink);display:flex;align-items:center;gap:8px;font:700 15px/1 Heebo,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22);border:1.5px solid var(--red);transition:opacity .2s,transform .2s}
@@ -340,7 +343,7 @@ body.chart #chartBar{display:flex}
 .back.gone,.back.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
 .back:active{transform:scale(.95)}.back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
-<button class="back gone" id="back" aria-label="חזרה לעמוד הקודם"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span></span></button>
+<button class="back gone" id="back" aria-label="חזרה לעמוד הקודם"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span></span></button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -368,7 +371,7 @@ function hsHTML(p){
 function decorate(){document.querySelectorAll('.pg').forEach(el=>{const p=el.dataset.p==='new'?'new':+el.dataset.p;el.querySelector('.hl').innerHTML=hsHTML(p)})}
 Promise.all([fetch('links.json').then(r=>r.json()),fetch('media.json').then(r=>r.json())]).then(([l,m])=>{LINKS=l;MEDIA=m;decorate()}).catch(()=>{});
 // navigation
-function setCur(p){cur=p;pgIn.value=p;store.set('als-page',p);store.set('als-t',Date.now());if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p)}
+function setCur(p){cur=p;pgIn.value=p;store.set('als-page',p);store.set('als-t',Date.now());{const lp=document.getElementById('liveP');if(lp){clearTimeout(lp._t);lp._t=setTimeout(()=>{lp.textContent='עמוד '+p},500)}}if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p)}
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.55){if(e.target.id==='snew'){cur=1;pgIn.value='';pgIn.placeholder='חדש';if(location.hash!=='#new')history.replaceState(null,'','#new')}else setCur(+e.target.id.slice(1))}},{root:flip,threshold:[.55]});
 document.querySelectorAll('.slide').forEach(s=>io.observe(s));
 function go(p,smooth){p=Math.max(1,Math.min(N,p|0));const el=$('#s'+p);if(!el)return;el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start',inline:'center'});setCur(p)}
@@ -415,7 +418,7 @@ function openModeMenu(){
   });
   modeMenu.classList.add('on');
 }
-$('#bMode').onclick=e=>{e.stopPropagation();modeMenu.classList.contains('on')?modeMenu.classList.remove('on'):openModeMenu()};
+$('#bMode').onclick=e=>{e.stopPropagation();modeMenu.classList.contains('on')?modeMenu.classList.remove('on'):openModeMenu();$('#bMode').setAttribute('aria-expanded',modeMenu.classList.contains('on'))};
 modeMenu.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b||b.disabled)return;
   modeMenu.classList.remove('on');setMode(b.dataset.m);
   toast(b.dataset.m==='scroll'?'גלילה רציפה':b.dataset.m==='chart'?'תרשים לאורך — הכפתור למטה מציג את ההערות':'עמוד אחר עמוד')});
@@ -423,6 +426,13 @@ document.addEventListener('click',e=>{if(modeMenu.classList.contains('on')&&!e.t
 $('#chartBar').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;
   chartSide=b.dataset.s;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));applyCrops()});
 addEventListener('orientationchange',()=>setTimeout(()=>{const p=cur;go(p)},150));
+const OVL='.modal,.dr,.mv,#modeMenu,#zoom,#fm';
+let inertQ=0;
+function syncInert(){inertQ=0;document.querySelectorAll(OVL).forEach(el=>{
+  if(el.classList.contains('on'))el.removeAttribute('inert');else el.setAttribute('inert','')})}
+function queueInert(){if(!inertQ){inertQ=1;requestAnimationFrame(syncInert)}}
+new MutationObserver(queueInert).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+syncInert();
 function botClear(){
   let top=innerHeight;
   for(const el of [$('#fab'),$('#chartBar'),$('#back')]){
