@@ -52,7 +52,7 @@ button,input{font:inherit;color:inherit}
   <label class="pn"><input id="pgIn" inputmode="numeric" aria-label="מספר עמוד"><span>/ 346</span></label>
   <button class="ib hide-s" id="bNext" aria-label="עמוד הבא"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
   <button class="ib" id="bMode" aria-label="מצב תצוגה" title="מצב תצוגה" aria-haspopup="menu" aria-expanded="false" aria-controls="modeMenu"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/></svg></button>
-  <button class="ib" id="bDl" aria-label="הורדת PDF" title="הורדת PDF"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+  <span id="vChip" aria-hidden="true"></span><button class="ib" id="bDl" aria-label="הורדת PDF" title="הורדת PDF"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
 </header>
 
 <style>
@@ -194,7 +194,22 @@ body.chart #chartBar{display:flex}
   <div class="card">
     <h3 id="dlT">הורדת האוגדן כקובץ PDF</h3>
     <div>הקובץ ייבנה מתוך הגרסה המקוונת: <b id="dlV"></b>, כולל הקישורים והסרטונים.</div>
-    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    <style>.opts{display:grid;gap:6px;margin-top:12px}.opts label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.opts input[type=radio]{width:20px;height:20px;accent-color:var(--red)}.opts input[type=number]{width:72px;height:36px;border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;background:var(--bg)}.vhd{font:700 13px/1.4 inherit;color:var(--mut);padding:10px 14px 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.vrow{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.vrow.cur{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.vtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.vnum{font:800 17px/1 inherit}
+.vst{font:700 12px/1 inherit;padding:5px 9px;border-radius:999px}
+.vst.ok{background:#e6f4ea;color:#1a7f37}.vst.old{background:#eceef1;color:#5c6370}
+.vdt{font-size:13px;color:var(--mut)}
+.vsum{font-size:14px;line-height:1.5;margin-bottom:6px}
+.vit{font-size:14px;line-height:1.5;margin:4px 0 0;padding-right:14px;position:relative}
+.vit::before{content:"";position:absolute;right:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.vit b{font-weight:700}
+.vpg{display:inline-block;margin:4px 4px 0 0;font:700 13px/1 inherit;color:#374c7a;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;padding:3px 2px}
+#vChip{font:700 12px/1 inherit;color:var(--mut);white-space:nowrap;align-self:center;padding:0 6px}
+@media (max-width:899px){#vChip{display:none}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .offst{font-size:14px;line-height:1.5;margin:8px 0 4px;color:var(--mut,#667)}.offst.ok{color:#1a7f37;font-weight:600}.offst.warn{color:#9a6700;font-weight:600}.offst.bad{color:#b42318;font-weight:600}</style>
     <div class="opts" id="dlOpts">
       <label><input type="radio" name="rng" value="all" checked> כל האוגדן (346 עמודים)</label>
@@ -206,6 +221,7 @@ body.chart #chartBar{display:flex}
     <div class="prog" id="prog"><i></i></div><div class="pmsg" id="pmsg"></div>
     <div class="row"><button class="tg" id="dlGo">הורד PDF</button><button class="tg sec" id="dlX">ביטול</button></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 6px">
+    <div class="vdt" id="dlVer" style="margin-bottom:10px"></div>
     <div style="font-weight:700">שימוש ללא רשת</div><div class="pmsg">שומר את כל העמודים במכשיר (כ־48MB), כך שהאוגדן ייפתח גם בלי קליטה. עדכונים יגיעו אוטומטית כשיש רשת.</div><div class="offst" id="offSt" role="status" aria-live="polite">בודק…</div><div class="prog" id="offProg" hidden><i></i></div><div class="row"><button class="tg sec" id="offBtn">שמור במכשיר</button><button class="tg sec" id="instBtn" hidden>התקן כאפליקציה</button></div>
   </div>
 </div>
@@ -221,8 +237,9 @@ body.chart #chartBar{display:flex}
 .mvb audio{width:100%;display:block;background:#fff;padding:18px}
 </style>
 <div class="mv" id="mv" role="dialog" aria-modal="true"><div class="mvh"><b id="mvT"></b><a id="mvO" target="_blank" rel="noopener">פתח בחלון חדש ↗</a><button id="mvX" aria-label="סגור">✕ סגור</button></div><div class="mvb" id="mvB"></div></div>
+<div class="modal" id="mVer" role="dialog" aria-modal="true" aria-labelledby="mVerT"><div class="sheet"><button class="x" id="verX" aria-label="סגירה">×</button><h3 id="mVerT">גרסאות האוגדן</h3><div id="verBody"></div></div></div>
 <div class="modal" id="mNew" role="dialog" aria-modal="true" aria-labelledby="nwT"><div class="card">
-  <h3 id="nwT">מה חדש בגרסת ינואר 2027?</h3><div class="pmsg" style="margin-top:0">לעומת גרסת אפריל 2024</div>
+  <h3 id="nwT">מה חדש בגרסת ינואר 2027?</h3><div class="pmsg" style="margin-top:0">לעומת גרסת אפריל 2024 · <span id="newSub"></span></div>
   <div class="nw">
    <a href="#p137" data-go="137"><b>הטיפול בכאב</b><span>פרוטוקול מעודכן, וטרמדול במקום טרמדקס. בכאב חזק – פנטניל ו/או קטמין, או 2–3 מאקמול, אופטלגין וטרמדול; בכאב בינוני – אחת או שתיים. מנת העמסה של טרמדול במהילה ב־100 מ"ל סליין.</span><i>עמ' <bdi>137–139</bdi> · טרמדול 302</i></a>
    <a href="#p306" data-go="306"><b>נוראדרנלין במקום דופמין</b><span>דופמין הוצא מהאוגדן ונוראדרנלין נכנס במקומו בפרוטוקולים הרלוונטיים, כולל דף תרופה חדש. בברדיקרדיה וב־ROSC בילדים דופמין הוסר ללא תחליף.</span><i>דף התרופה עמ' 306 · ROSC 33 · ירידה בפרפוזיה 78</i></a>
@@ -332,9 +349,11 @@ body.chart #chartBar{display:flex}
 </style>
 <button class="fab" id="fab" aria-label="תפריט" aria-expanded="false" aria-controls="fm"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>תפריט</span><i class="dot" aria-hidden="true"></i></button>
 <div class="fm" id="fm" role="menu">
+ <div class="vhd" id="vHd">אוגדן ALS</div>
  <button role="menuitem" data-a="toc"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>תוכן עניינים</button>
  <button role="menuitem" data-a="ask"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>שאל את האוגדן</button>
  <button role="menuitem" data-a="msg" id="fmMsg" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>הודעות<i class="mc" id="msgN"></i></button>
+ <button role="menuitem" data-a="ver" id="fmVer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 12h14M5 17h14"/></svg>גרסאות האוגדן</button>
  <button role="menuitem" data-a="fb" id="fmFb" hidden><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>משוב</button>
 </div>
 <style>
@@ -426,6 +445,31 @@ document.addEventListener('click',e=>{if(modeMenu.classList.contains('on')&&!e.t
 $('#chartBar').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;
   chartSide=b.dataset.s;[...e.currentTarget.children].forEach(c=>c.classList.toggle('on',c===b));applyCrops()});
 addEventListener('orientationchange',()=>setTimeout(()=>{const p=cur;go(p)},150));
+let VERD=null;
+const heDate=d=>{const [y,m,dd]=d.split('-');return dd+'.'+m+'.'+y};
+function verRender(){
+  if(!VERD)return;
+  const cur=VERD.versions.find(v=>v.v===VERD.current)||VERD.versions[0];
+  const line=VERD.edition+' · גרסה '+cur.v+' · '+(cur.status==='approved'?'מאושרת':'הוחלפה');
+  const hd=$('#vHd');if(hd)hd.textContent=line;
+  const chip=$('#vChip');if(chip)chip.textContent='גרסה '+cur.v;
+  const sub=$('#newSub');if(sub)sub.textContent='גרסה '+cur.v+' · פורסמה '+heDate(cur.published);
+  const dl=$('#dlVer');if(dl)dl.textContent=line;
+  $('#verBody').innerHTML=VERD.versions.map(v=>{
+    const ok=v.status==='approved';
+    return '<div class="vrow'+(ok?' cur':'')+'">'
+      +'<div class="vtop"><span class="vnum">גרסה '+v.v+'</span>'
+      +'<span class="vst '+(ok?'ok':'old')+'">'+(ok?'מאושרת':'הוחלפה')+'</span>'
+      +'<span class="vdt">פורסמה '+heDate(v.published)+(v.effective!==v.published?' · בתוקף מ־'+heDate(v.effective):'')+'</span></div>'
+      +'<div class="vsum">'+v.summary+'</div>'
+      +v.items.map(it=>'<div class="vit"><b>'+it.t+'</b> — '+it.d
+        +(it.p&&it.p.length?' '+it.p.map(p=>'<button class="vpg" data-go="'+p+'">עמ\' '+p+'</button>').join(''):'')+'</div>').join('')
+      +'</div>'}).join('');
+}
+fetch('version.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{VERD=j;verRender()}).catch(()=>{});
+$('#verX').onclick=()=>$('#mVer').classList.remove('on');
+$('#verBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
+  closeAll();jump(+b.dataset.go)});
 const OVL='.modal,.dr,.mv,#modeMenu,#zoom,#fm';
 let inertQ=0;
 function syncInert(){inertQ=0;document.querySelectorAll(OVL).forEach(el=>{
@@ -505,7 +549,7 @@ $('#bZoom').onclick=()=>openZoom(cur,innerWidth/2,innerHeight/2,2);
 // drawers
 const scrim=$('#scrim');
 function openDr(id){closeAll();$(id).classList.add('on');scrim.classList.add('on')}
-function closeAll(){$('#mMsg')&&$('#mMsg').classList.remove('on');$('#mIos')&&$('#mIos').classList.remove('on');$('#mFb')&&$('#mFb').classList.remove('on');$('#mNew')&&$('#mNew').classList.remove('on');if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
+function closeAll(){$('#mVer')&&$('#mVer').classList.remove('on');$('#mDl')&&$('#mDl').classList.remove('on');$('#mMsg')&&$('#mMsg').classList.remove('on');$('#mIos')&&$('#mIos').classList.remove('on');$('#mFb')&&$('#mFb').classList.remove('on');$('#mNew')&&$('#mNew').classList.remove('on');if($('#mv'))closeMedia();document.querySelectorAll('.dr').forEach(d=>d.classList.remove('on'));scrim.classList.remove('on');$('#mDl').classList.remove('on');closeZoom()}
 scrim.onclick=closeAll;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 $('#bToc').onclick=()=>openDr('#dToc');
 $('#bSearch').onclick=()=>{openDr('#dSearch');loadIdx();setTimeout(()=>$('#q').focus(),120)};
@@ -633,7 +677,7 @@ const fab=$('#fab'),fm=$('#fm');
 function fmShow(on){fm.classList.toggle('on',on);fab.classList.toggle('open',on);fab.setAttribute('aria-expanded',on);if(on){fab.classList.remove('pulse');const n=$('#fbn');if(n)n.classList.remove('on')}}
 fab.onclick=e=>{e.stopPropagation();fmShow(!fm.classList.contains('on'))};
 fm.onclick=e=>{const b=e.target.closest('button');if(!b)return;fmShow(false);const a=b.dataset.a;
-  if(a==='toc')openDr('#dToc');else if(a==='ask')$('#bSearch').onclick();else if(a==='fb'&&window.openFeedback)window.openFeedback();else if(a==='msg')openMsgs()};
+  if(a==='toc')openDr('#dToc');else if(a==='ask')$('#bSearch').onclick();else if(a==='fb'&&window.openFeedback)window.openFeedback();else if(a==='msg')openMsgs();else if(a==='ver'){$('#mVer').classList.add('on')}};
 document.addEventListener('click',e=>{if(fm.classList.contains('on')&&!fm.contains(e.target)&&e.target!==fab)fmShow(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')fmShow(false)});$('#back').onclick=()=>{if(zoom.classList.contains('on'))closeZoom();goBack()};
 setTimeout(()=>fab.classList.add('mini'),4000);

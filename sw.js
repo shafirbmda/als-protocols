@@ -1,7 +1,7 @@
-const VER='als-2027-01-v32';
+const VER='als-2027-01-v33';
 const NPAGES=346;
 const PG=p=>'pages/p'+String(p).padStart(3,'0')+'.webp';
-const SHELL=['./','index.html','links.json','media.json','search.json','ask.json','messages.json','crops.json','manifest.webmanifest','icon-192.png'];
+const SHELL=['./','index.html','links.json','media.json','search.json','ask.json','messages.json','crops.json','version.json','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
