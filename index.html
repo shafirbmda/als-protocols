@@ -323,7 +323,7 @@ body.chart #chartBar{display:flex}
 </div></div>
 <div class="modal" id="mFb" role="dialog" aria-modal="true" aria-labelledby="fbT"><div class="card">
   <h3 id="fbT">משוב על האוגדן</h3>
-  <div class="pmsg" style="margin-top:0">הצעה לשיפור, טעות בכתוב באוגדן או תקלה – הדיווח מגיע לצוות העורך של האוגדן. <b>הטופס לא מיועד להתייעצות רפואית.</b></div>
+  <div class="pmsg" style="margin-top:0">הצעה לשיפור, טעות בכתוב באוגדן או תקלה – הדיווח מגיע לצוות העורך של האוגדן. <b>הטופס לא מיועד להתייעצות רפואית בזמן אמת, ואין להזין בו פרטים מזהים של מטופל או תיאור מקרה.</b></div>
   <form class="fbf" id="fbF" novalidate>
     <div><div class="lbl">סוג הדיווח</div><div class="chips" id="fbType">
       <label><input type="radio" name="fbt" value="טעות בתוכן קליני">טעות בתוכן קליני</label>
@@ -341,7 +341,7 @@ body.chart #chartBar{display:flex}
       <input type="text" id="fbCt" maxlength="120" aria-label="טלפון או מייל" placeholder="טלפון או מייל, אם תרצו שנחזור אליכם" autocomplete="email">
     </div>
     <input class="fbhp" type="text" id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="pmsg" id="fbPriv" style="margin:0">בדיווח אנונימי לא נשלח שום פרט מזהה. מצורפים רק גרסת האוגדן, מספר העמוד וסוג המכשיר (נייד/מחשב). אפשר לשלוח עד 3 דיווחים ביום.</div>
+    <div class="pmsg" id="fbPriv" style="margin:0">בדיווח אנונימי לא נשלח שום פרט מזהה. מצורפים רק גרסת האוגדן, מספר העמוד, שם הפרק והפרוטוקול שבו הייתם, וסוג המכשיר והדפדפן (למשל Safari / iOS). אפשר לשלוח עד 3 דיווחים ביום.</div>
     <div class="fbmsg" id="fbMsg" aria-live="polite"></div>
     <div class="row" style="margin-top:0"><button class="tg" id="fbGo" type="submit">שליחה</button><button class="tg sec" id="fbX" type="button">ביטול</button></div>
   </form>
@@ -481,6 +481,8 @@ function verRender(){
   const chip=$('#vChip');if(chip)chip.textContent='גרסה '+cur.v;
   const sub=$('#newSub');if(sub)sub.textContent='גרסה '+cur.v+' · פורסמה '+heDate(cur.published);
   const dl=$('#dlVer');if(dl)dl.textContent=line;
+  const vt=$('#ver');if(vt)vt.textContent=VERD.edition+' · גרסה '+cur.v;
+  const dv=$('#dlV');if(dv)dv.textContent=line+' (פורסמה '+heDate(cur.published)+')';
   const vb=$('#verBody');if(!vb)return;
   vb.innerHTML=VERD.versions.map(v=>{
     const ok=v.status==='approved';
@@ -915,6 +917,21 @@ if(store.get('als-seen')!==NEWKEY)setTimeout(openNew,700);
 if(!store.get('als-hint')&&document.body.classList.contains('coarse')){setTimeout(()=>!$('#mNew').classList.contains('on')&&toast('צביטה או הקשה כפולה להגדלה · סובבו את הטלפון לתצוגה רחבה'),900);store.set('als-hint','1')}
 /* ---------- משוב ---------- */
 const FB_LAUNCH_DATE='';// ← תאריך ההשקה (YYYY-MM-DD). ריק = אין תזכורות עדיין
+const fbLoc=p=>{p=+p;let ch='',pr='',cp=0;
+ for(const c of TOC){if(c.p<=p){ch=(c.ch?c.ch+' – ':'')+c.t;cp=c.p}else break}
+ if(!p)return{ch:'',pr:''};
+ const flat=[];TOC.forEach(c=>c.items.forEach(it=>{if(typeof it[1]==='number')flat.push(it)}));
+ for(const it of flat){if(it[1]<=p)pr=it[0];else break}
+ if(pr&&flat.length){const f=flat.filter(it=>it[0]===pr)[0];if(f&&f[1]<cp)pr=''}
+ return{ch,pr}};
+const fbVer=()=>{const c=VERD&&VERD.versions.find(v=>v.v===VERD.current);
+ return c?VERD.edition+' · גרסה '+c.v+' · '+(c.status==='approved'?'מאושרת':'הוחלפה'):VERSION.label};
+const fbUA=()=>{const u=navigator.userAgent;let b='אחר';
+ if(/Edg\//.test(u))b='Edge';else if(/OPR\/|Opera/.test(u))b='Opera';else if(/SamsungBrowser/.test(u))b='Samsung';
+ else if(/CriOS/.test(u))b='Chrome';else if(/FxiOS|Firefox/.test(u))b='Firefox';else if(/Chrome\//.test(u))b='Chrome';else if(/Safari/.test(u))b='Safari';
+ let o='אחר';if(/iPhone|iPad|iPod/.test(u))o='iOS';else if(/Android/.test(u))o='Android';else if(/Windows/.test(u))o='Windows';else if(/Mac OS X|Macintosh/.test(u))o='macOS';else if(/Linux/.test(u))o='Linux';
+ let st=false;try{st=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+ return b+' / '+o+(st?' · מותקן':'')};
 const FB_URL='https://script.google.com/macros/s/AKfycby9MyD2mqrgYcPT5x_ILaAc0OnVia-SXJ-s2lW3Sju3UxmiJBEtSMGG8hOCgkAyVjOMdA/exec',FB_LAUNCH=FB_LAUNCH_DATE,FB_MAX=3;
 (function(){
  if(!FB_URL||FB_URL.startsWith('__'))return;
@@ -941,7 +958,7 @@ const FB_URL='https://script.google.com/macros/s/AKfycby9MyD2mqrgYcPT5x_ILaAc0On
   if(text.length<20)return say('כתבו תיאור של 20 תווים לפחות, כדי שנוכל לטפל בדיווח','err');
   if(mode==='named'&&!$('#fbNm').value.trim())return say('כתבו שם, או בחרו "אנונימי"','err');
   if(used()>=FB_MAX)return say('שלחתם היום 3 דיווחים – אפשר לשלוח שוב מחר','err');
-  const p={type:t,page:String($('#fbPg').value||''),text,mode,name:mode==='named'?$('#fbNm').value.trim():'',contact:mode==='named'?$('#fbCt').value.trim():'',ver:VERSION.label,dev:document.body.classList.contains('coarse')?'נייד':'מחשב',hp:$('#fbHp').value,ms:Date.now()-opened};
+  const p={type:t,page:String($('#fbPg').value||''),text,mode,name:mode==='named'?$('#fbNm').value.trim():'',contact:mode==='named'?$('#fbCt').value.trim():'',ver:fbVer(),dev:document.body.classList.contains('coarse')?'נייד':'מחשב',ua:fbUA(),ch:fbLoc($('#fbPg').value).ch,pr:fbLoc($('#fbPg').value).pr,hp:$('#fbHp').value,ms:Date.now()-opened};
   if(!navigator.onLine){const q=Q.get();q.push(p);Q.set(q);use();close();toast('אין רשת כרגע – הדיווח נשמר ויישלח אוטומטית כשתחזור רשת');return}
   $('#fbGo').disabled=true;say('שולח…');
   try{const j=await post(p);
