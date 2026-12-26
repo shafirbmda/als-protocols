@@ -1,13 +1,13 @@
-const VER='als-2027-01-v39';
+const VER='als-2027-01-v40';
 const NPAGES=346;
 const PG=p=>'pages/p'+String(p).padStart(3,'0')+'.webp';
-const SHELL=['./','index.html','links.json','media.json','search.json','ask.json','messages.json','crops.json','version.json','files.json','manifest.webmanifest','icon-192.png'];
+const SHELL=['./','index.html','calc.html','links.json','media.json','search.json','ask.json','messages.json','crops.json','version.json','files.json','manifest.webmanifest','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
   const nc=await caches.open(VER);let topUp=false;
   let nm=null;try{nm=await (await nc.match('files.json')).json()}catch(_){}
   for(const key of await caches.keys()){
-    if(key===VER)continue;
+    if(key===VER||!key.startsWith('als-'))continue;
     try{
       const oc=await caches.open(key);
       let om=null;try{om=await (await oc.match('files.json')).json()}catch(_){}
