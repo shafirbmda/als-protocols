@@ -1,4 +1,4 @@
-const VER='als-2027-01-v43';
+const VER='als-2027-01-v44';
 const NPAGES=346;
 const PG=p=>'pages/p'+String(p).padStart(3,'0')+'.webp';
 const SHELL=['./','index.html','calc.html','links.json','media.json','search.json','ask.json','messages.json','crops.json','version.json','files.json','manifest.webmanifest','icon-192.png'];
